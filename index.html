@@ -240,6 +240,11 @@ section{position:relative}
 .pc li .ph{color:var(--tc);flex:none}
 .pc-note{margin-top:-4px;font-size:12px;line-height:16px;color:var(--tcink2)}
 .pc.best{background:var(--tc3);border-color:var(--tc);box-shadow:0 0 0 1px var(--tc)}
+.agents{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:64px;align-items:center}
+.points{list-style:none;margin:32px 0 0;padding:0;display:grid;gap:16px}
+.points li{display:flex;align-items:center;gap:16px;font-size:16px;line-height:24px;color:var(--tcink)}
+.points .ico{flex:none;width:40px;height:40px;border-radius:8px;background:var(--tc3);border:1px solid var(--tcline);display:grid;place-items:center;color:var(--tc)}
+.agent-card{grid-template-rows:auto 80px auto auto auto}
 .faq{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:64px}
 .faq dl{margin:0;display:grid}
 .faq dl div{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:24px;padding:24px 0;border-top:1px solid var(--tcline)}
@@ -299,7 +304,7 @@ footer .fine a{color:#fff}
   .plan{grid-template-columns:minmax(0,1fr)}
   .spec{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}
   .spec .acts{grid-column:1/-1;grid-template-columns:repeat(2,minmax(0,1fr))}
-  .contact,.faq{grid-template-columns:minmax(0,1fr);gap:40px}
+  .contact,.faq,.agents{grid-template-columns:minmax(0,1fr);gap:40px}
   .faq-side{position:static}
   .faq-art{width:100%;margin:8px 0 0;max-height:280px;object-fit:contain}
   .gal{grid-auto-columns:minmax(280px,60%)}
@@ -360,15 +365,15 @@ footer .fine a{color:#fff}
   <nav class="nav" aria-label="Main">
     <a class="logo" href="#main" aria-label="TourCraft Studios, back to top"><svg class="logo-mark" width="32" height="32" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#e8643c"/><path d="M20 7.5 31 13.6 20 19.7 9 13.6z" fill="#ffffff"/><path d="M9 13.6 20 19.7V32.5L9 26.4z" fill="#ffd6c4"/><path d="M31 13.6 20 19.7V32.5L31 26.4z" fill="#181818"/></svg><span>TourCraft <em>Studios</em></span></a>
     <div class="links">
-      <a href="#plans">Samples</a><a href="#pricing">Pricing</a><a href="#how">How it works</a><a href="#faq">FAQ</a>
+      <a href="#plans">Samples</a><a href="#pricing">Pricing</a><a href="#agents">Agents</a><a href="#how">How it works</a><a href="#faq">FAQ</a>
     </div>
     <a class="btn btn-sm navcta" href="#tc-contact">Get a quote</a>
     <button class="menu-btn" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mpanel"><i></i><i></i></button>
   </nav>
 </div>
 <div class="mpanel" id="mpanel" aria-label="Menu">
-  <a href="#plans" style="--i:0">Samples</a><a href="#pricing" style="--i:1">Pricing</a><a href="#how" style="--i:2">How it works</a><a href="#faq" style="--i:3">FAQ</a>
-  <a class="btn" href="#tc-contact" style="--i:4">Get a quote</a>
+  <a href="#plans" style="--i:0">Samples</a><a href="#pricing" style="--i:1">Pricing</a><a href="#agents" style="--i:2">Agents</a><a href="#how" style="--i:3">How it works</a><a href="#faq" style="--i:4">FAQ</a>
+  <a class="btn" href="#tc-contact" style="--i:5">Get a quote</a>
 </div>
 
 <main id="main">
@@ -376,7 +381,7 @@ footer .fine a{color:#fff}
   <section class="hero" aria-labelledby="heroTitle"><div class="wrap">
     <div class="intro">
       <h1 class="heading-1 grad" id="heroTitle">Turn flat floor plans into homes renters can explore</h1>
-      <p class="lede">3D floor plans and walkthrough tours for apartment communities. Pay once, no subscriptions.</p>
+      <p class="lede">3D floor plans and walkthrough tours for apartment communities and real estate agents. Pay once, no subscriptions.</p>
       <div class="ctas">
         <a class="btn btn-primary" href="#pricing">See pricing</a>
         <a class="btn btn-quiet" href="#tc-contact">Get a quote</a>
@@ -473,6 +478,25 @@ footer .fine a{color:#fff}
     </div>
   </div></section>
 
+  <section class="sec" id="agents" aria-labelledby="agentsTitle"><div class="wrap agents">
+    <div class="reveal">
+      <h2 class="heading-3" id="agentsTitle">For real estate agents</h2>
+      <p class="body-3 muted" style="margin-top:12px">Make your listings stand out. Buyers can walk through the home and see the floor plan before they ever book a showing.</p>
+      <ul class="points stagger">
+        <li><span class="ico"><i class="ph ph-person-simple-walk" aria-hidden="true"></i></span><span>Walkthrough tour of the whole home, shot with you on your schedule</span></li>
+        <li><span class="ico"><i class="ph ph-cube" aria-hidden="true"></i></span><span>Furnished 3D floor plan buyers can spin and zoom</span></li>
+        <li><span class="ico"><i class="ph ph-lightning" aria-hidden="true"></i></span><span>Ready within 48 hours of the shoot, with a link and embed for Zillow, MLS and your site</span></li>
+      </ul>
+    </div>
+    <article class="pc best agent-card reveal">
+      <div class="top"><h3 class="heading-6">Listing package</h3><span class="badge">For agents</span></div>
+      <div class="amt"><small>Per listing</small><b class="num">$199</b><span>per home</span></div>
+      <ul><li><i class="ph ph-check" aria-hidden="true"></i>Walkthrough tour</li><li><i class="ph ph-check" aria-hidden="true"></i>3D floor plan</li></ul>
+      <p class="pc-note">Listing 5 or more homes? Ask about agent pricing.</p>
+      <a class="btn btn-primary" href="#tc-contact" data-who="agent" data-what="Listing package">Book a listing shoot</a>
+    </article>
+  </div></section>
+
   <section class="sec" id="how" aria-labelledby="howTitle"><div class="wrap">
     <div class="sec-head reveal"><div><h2 class="heading-3" id="howTitle">How it works</h2><p class="body-3 muted">No site visit needed for floor plans. Most of the work happens on our side.</p></div></div>
     <div class="steps stagger">
@@ -502,6 +526,8 @@ footer .fine a{color:#fff}
       <div><dt>What do you need from me?</dt><dd>The floor plans you already have. A PDF, a scan or a clear phone photo works, as long as the room dimensions are readable.</dd></div>
       <div><dt>Do you need to visit the property?</dt><dd>Not for 3D floor plans. Walkthrough tours and photos are shot on site at a time that suits your leasing team.</dd></div>
       <div><dt>How long does it take?</dt><dd>Your first 3D floor plan is ready in about 3 business days. Larger batches get a date when you order.</dd></div>
+      <div><dt>Do you work with real estate agents?</dt><dd>Yes. We shoot a walkthrough tour and 3D floor plan for each listing, usually ready within 48 hours.</dd></div>
+      <div><dt>How fast can you shoot a listing?</dt><dd>Usually within 1 to 2 days of your request, depending on the area.</dd></div>
       <div><dt>Will it work on my current website?</dt><dd>Yes. Each plan comes as a link and a short embed code, and we can add it to your site for you.</dd></div>
       <div><dt>What can renters do with a plan?</dt><dd>Exactly what you can on this page: spin it, zoom in on any room and save an image.</dd></div>
       <div><dt>What if a floor plan changes?</dt><dd>Changes you ask for within 30 days of delivery are included. Any changes after 30 days cost extra.</dd></div>
@@ -515,11 +541,12 @@ footer .fine a{color:#fff}
       <div class="kv" id="tcInfo"></div>
     </div>
     <form class="formgrid reveal" id="tcForm" novalidate>
+      <label class="field full">I am a...<select id="tcWho" name="who"><option value="manager">Apartment community / property manager</option><option value="agent">Real estate agent / brokerage</option></select></label>
       <label class="field">Your name<input id="tcName" name="name" autocomplete="name" required><span class="err">Add your name.</span></label>
       <label class="field">Property or company<input id="tcCo" name="company" autocomplete="organization"></label>
       <label class="field">Email<input id="tcEmail" name="email" type="email" autocomplete="email" required><span class="err">Add an email like name@example.com.</span></label>
       <label class="field">Phone<input id="tcPhone" name="phone" type="tel" autocomplete="tel"></label>
-      <label class="field">What do you need?<select id="tcWhat" name="what"><option>Full package</option><option>3D floor plans</option><option>Walkthrough tours</option><option>Not sure yet</option></select></label>
+      <label class="field">What do you need?<select id="tcWhat" name="what"><option>Full package</option><option>3D floor plans</option><option>Walkthrough tours</option><option>Listing package</option><option>Not sure yet</option></select></label>
       <label class="field">How many floor plans?<select id="tcCount" name="count"><option>1 to 3</option><option>4 to 10</option><option>11 or more</option></select></label>
       <label class="field full">A floor plan, if you have one handy (PDF or image)<input id="tcFile" name="plan" type="file" accept=".pdf,image/*"></label>
       <label class="field full">Anything else?<textarea id="tcMsg" name="msg" placeholder="Website link, deadline, number of units"></textarea></label>
@@ -532,7 +559,7 @@ footer .fine a{color:#fff}
     <div>
       <div class="brand" style="margin-bottom:12px"><svg class="logo-mark" width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#e8643c"/><path d="M20 7.5 31 13.6 20 19.7 9 13.6z" fill="#ffffff"/><path d="M9 13.6 20 19.7V32.5L9 26.4z" fill="#ffd6c4"/><path d="M31 13.6 20 19.7V32.5L31 26.4z" fill="#181818"/></svg><div><b>TourCraft <em>Studios</em></b><span>3D floor plans, tours, photos and website updates</span></div></div>
     </div>
-    <nav aria-label="Footer"><a href="#plans">Samples</a><a href="#pricing">Pricing</a><a href="#how">How it works</a><a href="#faq">FAQ</a><a href="#tc-contact">Get a quote</a></nav>
+    <nav aria-label="Footer"><a href="#plans">Samples</a><a href="#pricing">Pricing</a><a href="#agents">Agents</a><a href="#how">How it works</a><a href="#faq">FAQ</a><a href="#tc-contact">Get a quote</a></nav>
     <div class="fine">
       <span><a href="#plans">Halden Yards</a> - example site. A made-up building used as a sample.</span>
       <span><a href="mailto:tourcraft3d@gmail.com">tourcraft3d@gmail.com</a> · © 2026 TourCraft Studios</span>
@@ -621,7 +648,7 @@ footer .fine a{color:#fff}
   const navIO = new IntersectionObserver(es => {
     for (const en of es) if (en.isIntersecting) navLinks.forEach(a => a.setAttribute('aria-current', a.getAttribute('href') === '#' + en.target.id));
   }, { rootMargin: '-45% 0px -50% 0px' });
-  ['plans', 'pricing', 'how', 'faq'].forEach(id => navIO.observe($(id)));
+  ['plans', 'pricing', 'agents', 'how', 'faq'].forEach(id => navIO.observe($(id)));
 
   // ----- reveals -----
   document.querySelectorAll('.stagger, .intro').forEach(g => [...g.children].forEach((c, i) => c.style.setProperty('--d', i)));
@@ -669,8 +696,11 @@ footer .fine a{color:#fff}
     ['Email', TOURCRAFT.email ? `<a href="mailto:${esc(TOURCRAFT.email)}">${esc(TOURCRAFT.email)}</a>` : 'Coming soon'], TOURCRAFT.area && ['Area', esc(TOURCRAFT.area)]].filter(Boolean);
   $('tcInfo').innerHTML = rows.map(([k, v]) => `<div><span>${k}</span><b>${v}</b></div>`).join('');
   // pricing card buttons pick that service in the form
+  document.querySelectorAll('[data-what]').forEach(btn => btn.addEventListener('click', () => {
+    $('tcWhat').value = btn.dataset.what; if (btn.dataset.who) $('tcWho').value = btn.dataset.who;
+  }));
   const PICK = { '3D floor plan': '3D floor plans', 'Walkthrough tour': 'Walkthrough tours', 'Full package': 'Full package' };
-  document.querySelectorAll('.pc a[href="#tc-contact"]').forEach(btn => btn.addEventListener('click', () => {
+  document.querySelectorAll('.pc a[href="#tc-contact"]:not([data-what])').forEach(btn => btn.addEventListener('click', () => {
     const v = PICK[btn.closest('.pc').querySelector('h3').textContent.trim()]; if (v) $('tcWhat').value = v;
   }));
   $('tcForm').addEventListener('submit', e => {
@@ -680,7 +710,7 @@ footer .fine a{color:#fff}
     out.hidden = false;
     if (!TOURCRAFT.email) { out.textContent = `Thanks, ${name}. Online requests open soon, so this one was not sent yet.`; return; }
     const body = [`Name: ${name}`, `Property or company: ${$('tcCo').value.trim()}`, `Email: ${$('tcEmail').value.trim()}`, `Phone: ${$('tcPhone').value.trim()}`,
-      `Interested in: ${$('tcWhat').value}`, `Floor plans: ${$('tcCount').value}`, file ? `Floor plan file: ${file.name} (attached)` : 'Floor plan file: none', '', $('tcMsg').value.trim()].join('\n');
+      `I am a: ${$('tcWho').selectedOptions[0].textContent}`, `Interested in: ${$('tcWhat').value}`, `Floor plans: ${$('tcCount').value}`, file ? `Floor plan file: ${file.name} (attached)` : 'Floor plan file: none', '', $('tcMsg').value.trim()].join('\n');
     location.href = `mailto:${TOURCRAFT.email}?subject=${encodeURIComponent('New 3D floor plan order')}&body=${encodeURIComponent(body)}`;
     out.textContent = `Your email app should open with the request filled in.${file ? ` Attach ${file.name} before sending.` : ''} If it doesn't, write to ${TOURCRAFT.email}.`;
   });

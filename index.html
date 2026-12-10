@@ -541,15 +541,16 @@ footer .fine a{color:#fff}
       <div class="kv" id="tcInfo"></div>
     </div>
     <form class="formgrid reveal" id="tcForm" novalidate>
-      <label class="field full">I am a...<select id="tcWho" name="who"><option value="manager">Apartment community / property manager</option><option value="agent">Real estate agent / brokerage</option></select></label>
+      <input type="hidden" name="_subject" value="New TourCraft quote request">
+      <label class="field full">I am a...<select id="tcWho" name="role"><option value="manager">Apartment community / property manager</option><option value="agent">Real estate agent / brokerage</option></select></label>
       <label class="field">Your name<input id="tcName" name="name" autocomplete="name" required><span class="err">Add your name.</span></label>
       <label class="field">Property or company<input id="tcCo" name="company" autocomplete="organization"></label>
       <label class="field">Email<input id="tcEmail" name="email" type="email" autocomplete="email" required><span class="err">Add an email like name@example.com.</span></label>
       <label class="field">Phone<input id="tcPhone" name="phone" type="tel" autocomplete="tel"></label>
-      <label class="field">What do you need?<select id="tcWhat" name="what"><option>Full package</option><option>3D floor plans</option><option>Walkthrough tours</option><option>Listing package</option><option>Not sure yet</option></select></label>
-      <label class="field">How many floor plans?<select id="tcCount" name="count"><option>1 to 3</option><option>4 to 10</option><option>11 or more</option></select></label>
+      <label class="field">What do you need?<select id="tcWhat" name="service"><option>Full package</option><option>3D floor plans</option><option>Walkthrough tours</option><option>Listing package</option><option>Not sure yet</option></select></label>
+      <label class="field">How many floor plans?<select id="tcCount" name="units"><option>1 to 3</option><option>4 to 10</option><option>11 or more</option></select></label>
       <label class="field full">A floor plan, if you have one handy (PDF or image)<input id="tcFile" name="plan" type="file" accept=".pdf,image/*"></label>
-      <label class="field full">Anything else?<textarea id="tcMsg" name="msg" placeholder="Website link, deadline, number of units"></textarea></label>
+      <label class="field full">Anything else?<textarea id="tcMsg" name="message" placeholder="Website link, deadline, number of units"></textarea></label>
       <div class="full"><button class="btn btn-primary" type="submit">Get a quote</button></div>
       <p class="formmsg" id="tcSent" hidden></p>
     </form>
@@ -575,7 +576,9 @@ footer .fine a{color:#fff}
   // tour: paste a Matterport share link (https://my.matterport.com/show/?m=...) to show the walkthrough tour section.
   const TOURCRAFT = {
     people: [{ name: 'Brandon Lee', phone: '(608) 225-6286' }, { name: 'Ashley Vang', phone: '(920) 933-9726' }, { name: 'Ethan Yang', phone: '(608) 209-0064' }],
-    email: 'hello@tourcraftstudios.com', area: 'Sun Prairie', tour: '',
+    email: 'hello@tourcraftstudios.com',
+    formspree: 'https://formspree.io/f/YOUR_FORM_ID',   // quote form endpoint
+    area: 'Sun Prairie', tour: '',
   };
 
   window.PLANS = [
@@ -703,16 +706,27 @@ footer .fine a{color:#fff}
   document.querySelectorAll('.pc a[href="#tc-contact"]:not([data-what])').forEach(btn => btn.addEventListener('click', () => {
     const v = PICK[btn.closest('.pc').querySelector('h3').textContent.trim()]; if (v) $('tcWhat').value = v;
   }));
-  $('tcForm').addEventListener('submit', e => {
+  $('tcForm').addEventListener('submit', async e => {
     e.preventDefault();
+    const form = $('tcForm'), out = $('tcSent'), btn = form.querySelector('button[type=submit]');
     if (!check('tcForm', [['tcName', v => !!v], ['tcEmail', emailOk]])) return;
-    const out = $('tcSent'), name = $('tcName').value.trim(), file = $('tcFile').files[0];
-    out.hidden = false;
-    if (!TOURCRAFT.email) { out.textContent = `Thanks, ${name}. Online requests open soon, so this one was not sent yet.`; return; }
-    const body = [`Name: ${name}`, `Property or company: ${$('tcCo').value.trim()}`, `Email: ${$('tcEmail').value.trim()}`, `Phone: ${$('tcPhone').value.trim()}`,
-      `I am a: ${$('tcWho').selectedOptions[0].textContent}`, `Interested in: ${$('tcWhat').value}`, `Floor plans: ${$('tcCount').value}`, file ? `Floor plan file: ${file.name} (attached)` : 'Floor plan file: none', '', $('tcMsg').value.trim()].join('\n');
-    location.href = `mailto:${TOURCRAFT.email}?subject=${encodeURIComponent('New 3D floor plan order')}&body=${encodeURIComponent(body)}`;
-    out.textContent = `Your email app should open with the request filled in.${file ? ` Attach ${file.name} before sending.` : ''} If it doesn't, write to ${TOURCRAFT.email}.`;
+    const data = new FormData(form), file = $('tcFile').files[0];
+    data.set('role', $('tcWho').selectedOptions[0].textContent);
+    // Files need a paid Formspree plan, so send the file's name and we ask for the file in our reply.
+    data.set('plan', file ? `${file.name} (not uploaded, ask for it in the reply)` : 'none');
+    const label = btn.textContent; btn.disabled = true; btn.textContent = 'Sending...'; out.hidden = true;
+    try {
+      const res = await fetch(TOURCRAFT.formspree, { method: 'POST', headers: { Accept: 'application/json' }, body: data });
+      if (!res.ok) throw new Error(res.status);
+      const done = document.createElement('p');
+      done.className = 'formmsg'; done.setAttribute('role', 'status'); done.tabIndex = -1;
+      done.textContent = 'Thanks! We got your request and will reply within 1 business day with a quote.';
+      form.hidden = true; form.style.display = 'none'; form.after(done); done.focus({ preventScroll: true });
+    } catch {
+      out.innerHTML = `Something went wrong. Please email us at <a href="mailto:${esc(TOURCRAFT.email)}">${esc(TOURCRAFT.email)}</a>.`;
+      out.setAttribute('role', 'alert'); out.hidden = false;
+      btn.disabled = false; btn.textContent = label;
+    }
   });
 }
 </script>

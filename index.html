@@ -339,11 +339,12 @@ footer .fine a{color:#fff}
 .js .split:not(.in) .wd>span{transform:translateY(110%)}
 .js .split.in .wd>span{transition:transform .9s var(--ease);transition-delay:calc(var(--w) * 70ms)}
 /* hero on load */
-.js .intro>*{animation:rise 1s var(--ease) backwards;animation-delay:calc(var(--d,0) * 110ms + 100ms)}
-.js .intro-art{animation:artIn 1.3s var(--ease) .3s backwards}
-.js .intro-art .chip{animation:chipIn .8s var(--ease) backwards}
-.js .intro-art .c1{animation-delay:1.1s}
-.js .intro-art .c2{animation-delay:1.3s}
+.js .intro:not(.in)>*,.js .intro-art:not(.in),.js .intro-art:not(.in) .chip{opacity:0}
+.js .intro.in>*{animation:rise 1s var(--ease) backwards;animation-delay:calc(var(--d,0) * 110ms + 100ms)}
+.js .intro-art.in{animation:artIn 1.3s var(--ease) .3s backwards}
+.js .intro-art.in .chip{animation:chipIn .8s var(--ease) backwards}
+.js .intro-art.in .c1{animation-delay:1.1s}
+.js .intro-art.in .c2{animation-delay:1.3s}
 .hero-art img{will-change:transform}
 /* scroll progress bar */
 .progress{position:fixed;left:0;top:0;right:0;height:3px;z-index:70;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,var(--acc),var(--tc));pointer-events:none}
@@ -674,7 +675,7 @@ footer .fine a{color:#fff}
       <div><dt>How long does it take?</dt><dd>Your first 3D floor plan is ready in about 3 business days. Larger batches get a date when you order.</dd></div>
       <div><dt>Will it work on my current website?</dt><dd>Yes. Each plan comes as a link and a short embed code, and we can add it to your site for you.</dd></div>
       <div><dt>What can renters do with a plan?</dt><dd>Exactly what you can on this page: spin it, zoom in on any room and save an image.</dd></div>
-      <div><dt>What if a floor plan changes?</dt><dd>Changes you ask for within 30 days of delivery are included. Any other changes cost extra.</dd></div>
+      <div><dt>What if a floor plan changes?</dt><dd>Changes you ask for within 30 days of delivery are included. Any changes after 30 days cost extra.</dd></div>
     </dl>
   </div></section>
 
@@ -803,8 +804,11 @@ footer .fine a{color:#fff}
     el.classList.add('split');
   });
   // trigger once a fifth of the way up the screen, so the motion happens where people are looking
-  const revIO = new IntersectionObserver(es => { for (const en of es) if (en.isIntersecting) { en.target.classList.add('in'); revIO.unobserve(en.target); } }, { rootMargin: '0px 0px -20% 0px' });
-  document.querySelectorAll('.reveal, .stagger, .split').forEach(el => revIO.observe(el));
+  // Reveal in both directions: show once an element is a fifth of the way into view,
+  // reset only once it is fully off screen, so it plays again whether you scroll down or back up.
+  const revIO = new IntersectionObserver(es => { for (const en of es) if (en.isIntersecting) en.target.classList.add('in'); }, { rootMargin: '0px 0px -20% 0px' });
+  const hideIO = new IntersectionObserver(es => { for (const en of es) if (!en.isIntersecting) en.target.classList.remove('in'); });
+  document.querySelectorAll('.reveal, .stagger, .split, .intro, .intro-art').forEach(el => { revIO.observe(el); if (!reduce) hideIO.observe(el); });
   // scroll progress bar and a gentle parallax on the hero render
   const bar = $('progress'), heroImg = document.querySelector('.hero-art img');
   let pend = false;

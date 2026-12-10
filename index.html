@@ -85,6 +85,7 @@ section{position:relative}
 .tcbar .wrap{display:flex;align-items:center;gap:12px;min-height:48px}
 .tcbar p{flex:1;font-size:14px;line-height:20px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .tcbar b{font-weight:600}
+.tcbar .short{display:none}
 .tcbar a:not(.btn){color:#fff;text-underline-offset:3px}
 .tcbar .mark{flex:none;display:block;border-radius:6px}
 .tcbar .btn{background:var(--tc);color:var(--tc-ink)}
@@ -252,6 +253,13 @@ section{position:relative}
 .brand b em{font-style:normal;color:var(--tc)}
 .brand span{font-size:12px;line-height:16px;color:var(--tcink2);font-weight:500}
 .tc-intro h2{max-width:680px}
+.who{display:inline-flex;align-items:center;gap:12px;margin:-16px 0 32px;padding:4px 12px 4px 4px;border-radius:999px;background:var(--tc2);border:1px solid var(--tcline);font-size:14px;line-height:20px;color:var(--tcink)}
+.who[hidden]{display:none}
+.who .av{width:32px;height:32px;border-radius:999px;background:var(--tc3);display:grid;place-items:center;font-weight:600;color:var(--tc)}
+.who a{color:#fff;text-underline-offset:3px}
+.tourframe{position:relative;aspect-ratio:16/9;border-radius:24px;overflow:hidden;background:var(--tc2);border:1px solid var(--tcline)}
+.tourframe iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+@media (max-width:600px){.tourframe{aspect-ratio:3/4}}
 .tc-intro .lede{max-width:680px;margin-top:24px;font-size:18px;line-height:28px;color:var(--tcink2)}
 .tc-intro .ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}
 .ba{display:grid;grid-template-columns:minmax(0,5fr) 48px minmax(0,7fr);align-items:center;gap:16px;margin-top:64px}
@@ -389,7 +397,9 @@ footer .fine a{color:#fff}
 }
 @media (max-width:600px){
   .wrap{padding:0 16px}
-  .tcbar .long{display:none}
+  .tcbar .long,.tcbar .full{display:none}
+  .tcbar .short{display:inline}
+  .tcbar p{overflow:visible}
   .tcbar .wrap{gap:8px}
   .stats{gap:16px}
   .stats b{font-size:20px;line-height:28px}
@@ -431,9 +441,9 @@ footer .fine a{color:#fff}
 
 <div class="tcbar" role="region" aria-label="About this sample site"><div class="wrap">
   <svg class="mark" width="24" height="24" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#e8643c"/><path d="M20 7.5 31 13.6 20 19.7 9 13.6z" fill="#ffffff"/><path d="M9 13.6 20 19.7V32.5L9 26.4z" fill="#ffd6c4"/><path d="M31 13.6 20 19.7V32.5L31 26.4z" fill="#181818"/></svg>
-  <p><b>Sample site by TourCraft 3D.</b><span class="long"> <a href="https://apartment-render.onrender.com/#plans">Halden Yards</a> - example site. This could be your building.</span></p>
-  <a class="more" href="#tc-pricing">Services and pricing</a>
-  <a class="btn btn-sm" href="#tc-contact">Get started</a>
+  <p><b class="full">This is a sample page built by TourCraft 3D.</b><b class="short">Sample page by TourCraft 3D</b><span class="long"> <a href="#tourcraft">See what we can make for your building.</a></span></p>
+  <a class="more" href="#tc-pricing">Pricing</a>
+  <a class="btn btn-sm" href="#tourcraft"><span class="full">See TourCraft 3D</span><span class="short">See more</span></a>
 </div></div>
 
 <div class="navwrap" id="navwrap">
@@ -601,6 +611,7 @@ footer .fine a{color:#fff}
 <div class="tc-zone" id="tourcraft">
   <section class="tc-intro" aria-labelledby="tcTitle"><div class="wrap">
     <div class="brand reveal"><svg class="logo-mark" width="48" height="48" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#e8643c"/><path d="M20 7.5 31 13.6 20 19.7 9 13.6z" fill="#ffffff"/><path d="M9 13.6 20 19.7V32.5L9 26.4z" fill="#ffd6c4"/><path d="M31 13.6 20 19.7V32.5L31 26.4z" fill="#181818"/></svg><div><b>TourCraft <em>3D</em></b><span>The studio that built this page</span></div></div>
+    <p class="who reveal" id="tcWho" hidden></p>
     <h2 class="heading-2 grad reveal" id="tcTitle">Turn flat floor plans<br>into homes renters can explore</h2>
     <p class="lede reveal">Everything above is a sample. TourCraft 3D builds interactive 3D floor plans, tours, photos and website updates for apartment communities, from the plans you already have.</p>
     <div class="ctas reveal"><a class="btn btn-primary" href="#tc-contact">Get started</a><a class="btn btn-quiet" href="#tc-pricing">See pricing</a></div>
@@ -614,6 +625,11 @@ footer .fine a{color:#fff}
 
   <section class="tagline" aria-label="Why it matters"><div class="wrap">
     <p id="tagline" data-hl="home,">Renters decide in seconds. Show them the home, not a diagram.</p>
+  </div></section>
+
+  <section class="sec" id="tour" aria-labelledby="tourTitle" hidden><div class="wrap">
+    <div class="sec-head reveal"><div><h2 class="heading-3" id="tourTitle">Walk through a real unit</h2><p class="body-3 muted">This is a walkthrough tour, the $249 service. Drag to look around and tap the circles on the floor to move from room to room.</p></div></div>
+    <div class="tourframe reveal" id="tourFrame"></div>
   </div></section>
 
   <section class="sec" id="how" aria-labelledby="howTitle"><div class="wrap">
@@ -717,7 +733,9 @@ footer .fine a{color:#fff}
 <script>
 {
   // ===== TourCraft 3D contact details: fill these in =====
-  const TOURCRAFT = { name: '', email: 'tourcraft3d@gmail.com', phone: '', area: '' };
+  // name and area show as "Run by NAME, local to the AREA area" in the TourCraft section.
+  // tour: paste a Matterport share link (https://my.matterport.com/show/?m=...) to show the walkthrough tour section.
+  const TOURCRAFT = { name: '', email: 'tourcraft3d@gmail.com', phone: '', area: '', tour: '' };
 
   window.PLANS = [
     { id:'1-bed', tab:'1 Bed', name:'The Birch', layout:'1 bedroom · 1 bath', beds:1, baths:1, sqft:720, rent:1895, avail:'Now', deposit:500, dims:"30' × 24'",
@@ -852,6 +870,19 @@ footer .fine a{color:#fff}
     const s = $('sent'); s.hidden = false;
     s.textContent = `Thanks, ${$('fName').value.trim()}. This is a sample page, so your request for ${$('fPlan').selectedOptions[0].textContent} was not sent.`;
   });
+  // who we are
+  if (TOURCRAFT.name) {
+    const who = $('tcWho'), tel = TOURCRAFT.phone.replace(/[^\d+]/g, '');
+    who.innerHTML = `<span class="av" aria-hidden="true">${esc(TOURCRAFT.name.trim()[0].toUpperCase())}</span><span>Run by ${esc(TOURCRAFT.name)}${TOURCRAFT.area ? `, local to the ${esc(TOURCRAFT.area)} area` : ''}${TOURCRAFT.phone ? ` · <a href="tel:${esc(tel)}">${esc(TOURCRAFT.phone)}</a>` : ''}</span>`;
+    who.hidden = false;
+  }
+  // walkthrough tour embed
+  if (/^https:\/\/(my\.)?matterport\.com\/show\/\?m=[\w-]+/.test(TOURCRAFT.tour)) {
+    const f = document.createElement('iframe');
+    f.src = TOURCRAFT.tour + (TOURCRAFT.tour.includes('play=') ? '' : '&play=1');
+    f.title = 'Walkthrough tour'; f.loading = 'lazy'; f.allow = 'fullscreen; xr-spatial-tracking'; f.allowFullscreen = true;
+    $('tourFrame').append(f); $('tour').hidden = false;
+  }
   const rows = [['Studio', 'TourCraft 3D'], TOURCRAFT.name && ['Contact', TOURCRAFT.name], ['Email', TOURCRAFT.email || 'Coming soon'], TOURCRAFT.phone && ['Phone', TOURCRAFT.phone], TOURCRAFT.area && ['Area', TOURCRAFT.area]].filter(Boolean);
   $('tcInfo').innerHTML = rows.map(([k, v]) => `<div><span>${k}</span><b>${k === 'Email' && TOURCRAFT.email ? `<a href="mailto:${esc(v)}">${esc(v)}</a>` : esc(v)}</b></div>`).join('');
   // pricing card buttons pick that service in the form

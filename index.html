@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>TourCraft 3D sample site</title>
-<meta name="claude:search" content="A sample apartment website by TourCraft 3D, a studio that turns flat floor plans into interactive 3D dollhouse models. It shows a fictional building with one, two and three bedroom plans to rotate and zoom, a before and after of a 2D plan and its 3D version, services, starting prices and a form to request a free sample. Clean white architectural look with charcoal walls and a cobalt accent.">
+<meta name="claude:search" content="A sample apartment website by TourCraft 3D, a studio that turns flat floor plans into interactive 3D dollhouse models. It shows a fictional building with one, two and three bedroom plans to rotate and zoom, with furniture you can drag and rotate, a before and after of a 2D plan and its 3D version, services, starting prices and a form to request a free sample. Clean white architectural look with charcoal walls and a cobalt accent.">
 <meta name="description" content="Sample apartment website by TourCraft 3D: interactive 3D floor plans, walk-through tours, photos and website updates for apartment communities.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -59,6 +59,12 @@ nav.top .links a:hover{color:var(--ink)}
 .viewer .vbtns button{min-height:40px;padding:0 12px;border-radius:7px;border:1px solid #d9d8d4;background:rgba(255,255,255,.92);color:#1f2023;font:600 13px Inter,sans-serif;cursor:pointer}
 .viewer .vbtns button:hover{background:#fff;border-color:#1f2023}
 .viewer .status{position:absolute;inset:0;display:grid;place-items:center;color:#6b6d72;font-size:15px;background:#fff;text-align:center;padding:24px}
+.selbar{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);display:none;align-items:center;gap:6px;padding:6px 6px 6px 14px;border-radius:9px;background:#1f2023;color:#fff;font-size:14px;white-space:nowrap;box-shadow:0 2px 10px rgba(0,0,0,.18)}
+.selbar b{font-weight:600;margin-right:6px}
+.selbar button{min-height:36px;padding:0 12px;border-radius:6px;border:1px solid #45474d;background:#2c2d31;color:#fff;font:600 13px Inter,sans-serif;cursor:pointer}
+.selbar button:hover{border-color:#8aa2ff}
+.viewer.has-sel .selbar{display:flex}
+.viewer.has-sel .hint{display:none}
 .toast{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);background:#1f2023;color:#fff;font-size:13px;padding:8px 14px;border-radius:7px;opacity:0;transition:opacity .25s;pointer-events:none;white-space:nowrap}
 .toast.on{opacity:1}
 .spec{border:1px solid var(--line);border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:16px;background:var(--card)}
@@ -96,6 +102,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px 24px;flex-wrap:
 .tc-bar .wrap{display:flex;align-items:center;justify-content:space-between;gap:8px 20px;flex-wrap:wrap;padding-block:10px}
 .tc-bar p{margin:0;font-size:15px}
 .tc-bar b{font-weight:700}
+.tc-bar a:not(.btn){color:#ffffff;text-decoration:underline;text-underline-offset:3px}
 .btn.light{background:#ffffff;color:#17181b;border-color:#ffffff;min-height:40px}
 .tc{background:#17181b;color:#e9e8e4}
 .tc h2,.tc h3{color:#ffffff}
@@ -134,13 +141,13 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px 24px;flex-wrap:
 @media(max-width:900px){.svc{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 28px}.prices{grid-template-columns:minmax(0,1fr)}.about{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.ba{grid-template-columns:minmax(0,1fr)}.svc{grid-template-columns:minmax(0,1fr)}.facts b{font-size:24px}}
 @media(max-width:900px){.plan{grid-template-columns:minmax(0,1fr)}.spec .acts{grid-template-columns:repeat(2,minmax(0,1fr))}.amen{grid-template-columns:repeat(2,minmax(0,1fr))}.hood,.contact{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:600px){nav.top .links{display:none}.viewer{height:420px}.viewer .hint{display:none}.viewer .vbtns{top:auto;bottom:12px;right:12px}.amen{grid-template-columns:minmax(0,1fr)}form{grid-template-columns:minmax(0,1fr)}.spec .acts{grid-template-columns:minmax(0,1fr)}.tab{padding:0 12px}table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;text-align:right}.stack td::before{content:attr(data-l);color:var(--mute);text-align:left}}
+@media(max-width:600px){.viewer.has-sel .vbtns{display:none}.selbar{bottom:10px}nav.top .links{display:none}.viewer{height:420px}.viewer .hint{display:none}.viewer .vbtns{top:auto;bottom:12px;right:12px}.amen{grid-template-columns:minmax(0,1fr)}form{grid-template-columns:minmax(0,1fr)}.spec .acts{grid-template-columns:minmax(0,1fr)}.tab{padding:0 12px}table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;text-align:right}.stack td::before{content:attr(data-l);color:var(--mute);text-align:left}}
 @media(prefers-reduced-motion:reduce){.toast{transition:none}}
 </style>
 </head>
 <body>
 <div class="tc-bar band" style="padding-block:0" role="region" aria-label="About this sample"><div class="wrap">
-  <p><b>Sample site by TourCraft 3D.</b> This could be your building.</p>
+  <p><b>Sample site by TourCraft 3D.</b> <a href="https://apartment-render.onrender.com/#plans">Halden Yards</a> - example site. This could be your building.</p>
   <a class="btn light" href="#tc-contact">Get a free sample</a>
 </div></div>
 <nav class="top band" style="padding-block:0"><div class="wrap">
@@ -157,7 +164,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px 24px;flex-wrap:
   <div class="head">
     <div>
       <h1>Find your floor plan</h1>
-      <p class="muted">Drag the model to look around each home. Every plan is drawn to scale, so the furniture shows how the rooms really fit.</p>
+      <p class="muted">Drag any piece of furniture to try your own layout, or drag anywhere else to look around. Every plan is drawn to scale, so you can see how your things would really fit.</p>
     </div>
     <div class="tabs" role="tablist" aria-label="Floor plans" id="tabs"></div>
   </div>
@@ -165,8 +172,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px 24px;flex-wrap:
     <div class="viewer" id="viewer">
       <div class="status" id="status">Loading the 3D model…</div>
       <div class="tag"><b id="vName">The Birch</b><span id="vSub"></span></div>
-      <div class="vbtns"><button id="reset" type="button">Reset view</button><button id="dl" type="button">Download PNG</button></div>
-      <div class="hint">Drag to rotate · Scroll to zoom · Right-drag to pan</div>
+      <div class="vbtns"><button id="reset" type="button">Reset view</button><button id="resetFurn" type="button">Reset furniture</button><button id="dl" type="button">Download PNG</button></div>
+      <div class="hint">Drag furniture to move it · Drag anywhere else to rotate · Scroll to zoom</div>
+      <div class="selbar" role="group" aria-label="Selected furniture"><b id="selName">Sofa</b><button id="rotBtn" type="button" title="Rotate (R)">Rotate</button><button id="doneBtn" type="button" title="Done (Esc)">Done</button></div>
       <div class="toast" id="toast" role="status" aria-live="polite"></div>
     </div>
     <aside class="spec" aria-live="polite">
@@ -310,7 +318,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px 24px;flex-wrap:
 
 <footer class="band" style="padding-block:24px"><div class="wrap">
   <span>Sample site by TourCraft 3D · <a href="#tc-contact">Get a free sample</a></span>
-  <span>Halden Yards is a fictional building, made up for this demo.</span>
+  <span><a href="https://apartment-render.onrender.com/#plans">Halden Yards</a> - example site. A fictional building made up for this demo.</span>
 </div></footer>
 
 <script>
@@ -648,6 +656,7 @@ function diningTable(w, d, x, z) {
   const g = new THREE.Group();
   g.add(at(rb(w, 0.16, d, M.white, 0.05), 0, 2.45, 0)); legs(g, w, d, 2.4, 0.3, 0.09);
   g.add(at(cyl(0.3, 0.22, 0.7, M.porcelain), 0, 2.88, 0)); g.add(at(new THREE.Mesh(new THREE.IcosahedronGeometry(0.5, 0), M.plant), 0, 3.45, 0));
+  g.name = 'Dining table'; g.userData.movable = true;
   place(g, x, z);
   const n = Math.round(w / 2.4);
   for (let i = 0; i < n; i++) { const cx = x - w / 2 + (w / n) * (i + 0.5); place(chair(), cx, z - d / 2 - 0.35, 'S'); place(chair(), cx, z + d / 2 + 0.35, 'N'); }
@@ -717,7 +726,16 @@ function desk(w, d) {
   g.add(at(rb(2.2, 1.3, 0.08, M.dark, 0.03), -0.5, 3.6, -d / 2 + 0.45)); g.add(at(box(0.15, 0.6, 0.15, M.dark), -0.5, 2.8, -d / 2 + 0.45));
   lamp(g, w / 2 - 0.6, 2.52, -d / 2 + 0.5); return g;
 }
-const bench = () => { const g = new THREE.Group(); g.add(at(rb(5, 1.5, 1.4, M.fabric, 0.12), 0, 0.75, 0)); return g; };
+const bench = () => { const g = new THREE.Group(); g.add(at(rb(5, 1.5, 1.4, M.fabric, 0.12), 0, 0.75, 0)); g.name = 'Bench'; g.userData.movable = true; return g; };
+
+// name every piece; loose furniture can be dragged, built-in fixtures stay put
+const tag = (n, f, fixed = false) => (...a) => { const g = f(...a); g.name = typeof n === 'function' ? n(...a) : n; g.userData.movable = !fixed; return g; };
+bed = tag(w => (w > 6 ? 'King bed' : w > 4.8 ? 'Queen bed' : 'Full bed'), bed);
+nightstand = tag('Nightstand', nightstand); dresser = tag('Dresser', dresser);
+sofa = tag(w => (w < 4 ? 'Armchair' : 'Sofa'), sofa); coffeeTable = tag('Coffee table', coffeeTable); tvStand = tag('TV stand', tvStand);
+chair = tag('Chair', chair); stool = tag('Stool', stool); rug = tag('Rug', rug); plant = tag('Plant', plant); desk = tag('Desk', desk);
+counter = tag('Counter', counter, true); fridge = tag('Fridge', fridge, true); toilet = tag('Toilet', toilet, true);
+vanity = tag('Vanity', vanity, true); tub = tag('Tub', tub, true); shower = tag('Shower', shower, true); shelving = tag('Shelving', shelving, true);
 
 function furnish1() {
   place(bed(5, 6.8), 3.65, 6.5, 'E'); place(nightstand(), 1.0, 3.0, 'E'); place(nightstand(), 1.0, 10.0, 'E');
@@ -792,6 +810,7 @@ function disposeModel() {
 let L = null;
 function build(id) {
   L = LAYOUTS[id];
+  if (typeof select === 'function') select(null);
   disposeModel(); model = new THREE.Group(); model.position.set(-L.W / 2, 0, -L.D / 2); scene.add(model);
   seed = 11;
   const slab = box(L.W + EXT, 0.6, L.D + EXT, M.slab); slab.castShadow = false; model.add(at(slab, L.W / 2, -0.3, L.D / 2));
@@ -837,6 +856,94 @@ const ro = new ResizeObserver(() => { size(); }); ro.observe(viewer);
 size();
 document.getElementById('reset').addEventListener('click', resetView);
 
+/* ============ MOVE FURNITURE ============ */
+const ray = new THREE.Raycaster(), ndc = new THREE.Vector2(), floorPlane = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0), hitP = new THREE.Vector3();
+const selFill = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ color: 0x2346d0, transparent: true, opacity: 0.3, depthWrite: false }));
+selFill.rotation.x = -Math.PI / 2;
+const selEdge = new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints([[-.5, -.5], [.5, -.5], [.5, .5], [-.5, .5]].map(([x, y]) => new THREE.Vector3(x, y, 0))), new THREE.LineBasicMaterial({ color: 0x2346d0 }));
+selFill.add(selEdge);
+selFill.visible = false; scene.add(selFill);
+const box3 = new THREE.Box3(), v3 = new THREE.Vector3(), c3 = new THREE.Vector3();
+let sel = null, drag = null, down = null;
+function aim(e) {
+  const r = renderer.domElement.getBoundingClientRect();
+  ndc.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
+  ray.setFromCamera(ndc, camera);
+}
+function pick() {
+  for (const h of ray.intersectObject(model, true)) {
+    const o = h.object;
+    if (o.isSprite || o.isLine || o.material === M.glass) continue;
+    let p = o; while (p && p !== model && !p.name) p = p.parent;
+    return p && p.userData.movable ? p : null;   // first solid thing hit decides
+  }
+  return null;
+}
+function floorPoint() { return ray.ray.intersectPlane(floorPlane, hitP) ? model.worldToLocal(hitP.clone()) : null; }
+function markSel() {
+  if (!sel) { selFill.visible = false; return; }
+  box3.setFromObject(sel); box3.getSize(v3); box3.getCenter(c3);
+  selFill.scale.set(v3.x + 0.5, v3.z + 0.5, 1); selFill.position.set(c3.x, 0.06, c3.z); selFill.visible = true;
+}
+function select(o) {
+  sel = o; markSel();
+  viewer.classList.toggle('has-sel', !!o);
+  if (o) document.getElementById('selName').textContent = o.name;
+}
+function rotateSel(dir = 1) { if (!sel) return; sel.rotation.y += dir * Math.PI / 2; markSel(); }
+function clampSel() { sel.position.x = THREE.MathUtils.clamp(sel.position.x, 0.4, L.W - 0.4); sel.position.z = THREE.MathUtils.clamp(sel.position.z, 0.4, L.D - 0.4); }
+// listen on the viewer in the capture phase so a furniture drag never reaches the orbit controls
+viewer.addEventListener('pointerdown', e => {
+  if (e.target !== renderer.domElement || e.button !== 0) return;
+  aim(e); const o = pick();
+  if (!o) { down = { x: e.clientX, y: e.clientY }; return; }
+  e.stopPropagation(); e.preventDefault();
+  select(o);
+  const p = floorPoint(); if (!p) return;
+  drag = { o, dx: o.position.x - p.x, dz: o.position.z - p.z, id: e.pointerId };
+  renderer.domElement.setPointerCapture(e.pointerId);
+  renderer.domElement.style.cursor = 'grabbing';
+}, true);
+viewer.addEventListener('pointermove', e => {
+  if (e.target !== renderer.domElement) return;
+  aim(e);
+  if (drag && e.pointerId === drag.id) {
+    e.stopPropagation();
+    const p = floorPoint(); if (!p) return;
+    drag.o.position.x = p.x + drag.dx; drag.o.position.z = p.z + drag.dz; clampSel(); markSel();
+  } else if (e.pointerType === 'mouse' && !e.buttons) {
+    renderer.domElement.style.cursor = pick() ? 'grab' : '';
+  }
+}, true);
+function endDrag(e) {
+  if (drag && e.pointerId === drag.id) {
+    e.stopPropagation();
+    try { renderer.domElement.releasePointerCapture(e.pointerId); } catch (_) {}
+    drag = null; renderer.domElement.style.cursor = 'grab'; return;
+  }
+  if (down && Math.hypot(e.clientX - down.x, e.clientY - down.y) < 5) select(null);   // a plain click on empty space deselects
+  down = null;
+}
+viewer.addEventListener('pointerup', endDrag, true);
+viewer.addEventListener('pointercancel', endDrag, true);
+document.getElementById('rotBtn').addEventListener('click', () => rotateSel(1));
+document.getElementById('doneBtn').addEventListener('click', () => select(null));
+document.getElementById('resetFurn').addEventListener('click', () => { const v = { p: camera.position.clone(), t: controls.target.clone(), z: camera.zoom }; build(window.currentPlan().id); camera.position.copy(v.p); controls.target.copy(v.t); camera.zoom = v.z; camera.updateProjectionMatrix(); controls.update(); });
+addEventListener('keydown', e => {
+  if (!sel || /INPUT|SELECT|TEXTAREA/.test(document.activeElement?.tagName || '')) return;
+  const step = e.shiftKey ? 2 : 0.5, k = e.key;
+  if (k === 'r' || k === 'R') rotateSel(e.shiftKey ? -1 : 1);
+  else if (k === 'Escape') select(null);
+  else if (k.startsWith('Arrow')) {
+    // nudge relative to the screen: work out which floor direction "up" on screen points
+    const fwd = new THREE.Vector3(); camera.getWorldDirection(fwd); fwd.y = 0; fwd.normalize();
+    const right = new THREE.Vector3(-fwd.z, 0, fwd.x);
+    const d = { ArrowUp: fwd, ArrowDown: fwd.clone().negate(), ArrowRight: right, ArrowLeft: right.clone().negate() }[k];
+    sel.position.x += d.x * step; sel.position.z += d.z * step; clampSel(); markSel();
+  } else return;
+  e.preventDefault();
+});
+
 /* ============ DOWNLOAD PNG ============ */
 const toastEl = document.getElementById('toast');
 let toastT; const toast = m => { toastEl.textContent = m; toastEl.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => toastEl.classList.remove('on'), 2600); };
@@ -846,7 +953,8 @@ document.getElementById('dl').addEventListener('click', () => {
   const p = window.currentPlan(), oldPR = renderer.getPixelRatio(), w = viewer.clientWidth, h = viewer.clientHeight;
   const maxDim = Math.min(renderer.capabilities.maxTextureSize, 8192);
   renderer.setPixelRatio(Math.max(oldPR, Math.min(4000 / w, maxDim / w, maxDim / h)));
-  renderer.setSize(w, h, false); renderer.render(scene, camera);
+  const selWas = selFill.visible; selFill.visible = false;
+  renderer.setSize(w, h, false); renderer.render(scene, camera); selFill.visible = selWas;
   const src = renderer.domElement, out = document.createElement('canvas'); out.width = src.width; out.height = src.height;
   const g = out.getContext('2d'), k = src.width / w;
   g.fillStyle = '#fff'; g.fillRect(0, 0, out.width, out.height); g.drawImage(src, 0, 0);

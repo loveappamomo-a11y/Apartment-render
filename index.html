@@ -179,7 +179,7 @@ section{position:relative}
 .note{margin-top:16px;font-size:12px;line-height:16px;color:var(--ink3)}
 
 /* rooms gallery */
-.gal{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(280px,40%);gap:24px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 24px 24px;margin:0 -24px;scrollbar-width:none}
+.gal{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:24px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 24px 24px;margin:0 -24px;scrollbar-width:none}
 .gal::-webkit-scrollbar{display:none}
 .gal figure{margin:0;scroll-snap-align:start}
 .gal .img{border-radius:16px;overflow:hidden;background:#fff;border:1px solid var(--line);aspect-ratio:4/3}
@@ -191,10 +191,6 @@ section{position:relative}
 .room:hover .open3d{background:var(--acc);transform:translateY(-2px)}
 .room:active .open3d{transform:scale(.98)}
 .gal figcaption{margin-top:12px}
-.galnav{display:flex;gap:8px}
-.galnav button{width:40px;height:40px;border-radius:8px;border:1px solid var(--line);background:#fff;cursor:pointer;display:grid;place-items:center;transition:border-color .3s var(--ease),transform .5s var(--ease)}
-.galnav button:hover{border-color:var(--ink)}
-.galnav button:active{transform:scale(.98)}
 
 /* rents table */
 .rents{background:var(--surface);border-block:1px solid var(--line)}
@@ -533,7 +529,6 @@ footer .fine a{color:#fff}
       <h2 class="heading-3" id="roomsTitle">Step inside any room</h2>
       <p class="body-3 muted">Tap a room to open it in the 3D viewer, zoomed in. Spin it around, then zoom out to see how it connects to the rest of the home.</p>
     </div>
-    <div class="galnav"><button type="button" id="galPrev" aria-label="Previous room"><i class="ph ph-arrow-left" aria-hidden="true"></i></button><button type="button" id="galNext" aria-label="Next room"><i class="ph ph-arrow-right" aria-hidden="true"></i></button></div>
   </div>
   <div class="gal stagger" id="gal" tabindex="0" aria-label="Room gallery">
     <figure><button class="room" type="button" data-plan="2-bed" data-x="30.5" data-z="7" data-zoom="2.3" aria-label="Open the kitchen and dining in 3D"><span class="img wipe"><img src="assets/room-kitchen.webp" width="1200" height="900" alt="Kitchen with an island and three stools, open to the dining table" loading="lazy"><span class="open3d"><i class="ph ph-cube" aria-hidden="true"></i>Explore in 3D</span></span></button><figcaption><span class="title-3">Kitchen and dining</span><br><span class="body-6 muted">Island seating for three · The Cedar</span></figcaption></figure>
@@ -861,12 +856,6 @@ footer .fine a{color:#fff}
     addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(upd); } }, { passive: true });
     upd();
   }
-
-  // ----- gallery -----
-  const gal = $('gal');
-  const step = dir => { const f = gal.querySelector('figure'); gal.scrollBy({ left: dir * (f.offsetWidth + 24), behavior: reduce ? 'auto' : 'smooth' }); };
-  $('galPrev').addEventListener('click', () => step(-1)); $('galNext').addEventListener('click', () => step(1));
-  gal.addEventListener('keydown', e => { if (e.key === 'ArrowRight') { step(1); e.preventDefault(); } if (e.key === 'ArrowLeft') { step(-1); e.preventDefault(); } });
 
   // ----- forms -----
   const emailOk = v => /^\S+@\S+\.\S+$/.test(v);

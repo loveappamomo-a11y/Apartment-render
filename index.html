@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Halden Yards floor plans</title>
+<meta name="claude:search" content="A sample apartment community website with interactive 3D dollhouse floor plans for a one, two and three bedroom unit. Visitors switch plans with tabs, rotate and zoom the roofless isometric model, compare rents and sizes, read about amenities and request a tour. Clean white architectural look with charcoal walls and a cobalt accent, like a leasing website's floor plan page.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday: a calm, confident leasing site for a fictional building
+   IDEA the architect's presentation board: a white model on a plinth, with a spec sheet beside it
+   PICTURE the live 3D dollhouse of the chosen plan, large, right under the title
+   COLOUR white ground, charcoal ink like the wall tops, warm sand bands, one cobalt accent for actions
+   TYPE Archivo for headings and figures + Inter for text
+   LAYOUT laptop: model two-thirds, spec sheet one-third; 720px and phone: tabs, model, then spec sheet */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121316);--ink:light-dark(#1f2023,#ecebe7);--mute:light-dark(#65676c,#a3a5aa);--line:light-dark(#e3e1dc,#2c2e33);--sand:light-dark(#f4f0e8,#1a1b1f);--acc:light-dark(#2346d0,#8aa2ff);--acc-ink:light-dark(#ffffff,#0d1330);--card:light-dark(#ffffff,#1c1d21)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3,.fig-num{font-family:Archivo,Inter,system-ui,sans-serif;letter-spacing:-.02em;line-height:1.05;text-wrap:balance;margin:0}
+h1{font-size:clamp(32px,4vw,46px);font-weight:700}
+h2{font-size:clamp(26px,3vw,34px);font-weight:700}
+h3{font-size:19px;font-weight:600}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.sand{background:var(--sand)}
+.muted{color:var(--mute)}
+.small{font-size:13px}
+nav.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav.top .wrap{display:flex;align-items:center;gap:20px;flex-wrap:wrap;padding-block:12px}
+.logo{display:flex;align-items:center;gap:10px;font:700 19px Archivo,sans-serif;letter-spacing:-.01em;text-decoration:none;margin-right:auto}
+.logo svg{flex:none}
+nav.top .links{display:flex;gap:18px;flex-wrap:wrap}
+nav.top .links a{text-decoration:none;font-size:15px;color:var(--mute)}
+nav.top .links a:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:8px;border:1px solid var(--acc);background:var(--acc);color:var(--acc-ink);font:600 15px Inter,sans-serif;text-decoration:none;cursor:pointer;white-space:nowrap}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn:hover{filter:brightness(1.08)}
+.btn:focus-visible,.tab:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid color-mix(in srgb,var(--acc) 55%,transparent);outline-offset:2px}
+.head{display:flex;justify-content:space-between;align-items:end;gap:16px 32px;flex-wrap:wrap;margin-bottom:20px}
+.head p{margin:8px 0 0;max-width:60ch}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;padding:4px;border-radius:10px;background:var(--sand)}
+.tab{min-height:44px;padding:0 16px;border:0;border-radius:7px;background:transparent;color:var(--mute);font:600 15px Inter,sans-serif;cursor:pointer;white-space:nowrap}
+.tab[aria-selected=true]{background:var(--card);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.12)}
+.plan{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:24px;align-items:stretch}
+.viewer{position:relative;height:clamp(420px,64vh,680px);border-radius:14px;background:#fff;border:1px solid var(--line);overflow:hidden;touch-action:none}
+.viewer canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.viewer .tag{position:absolute;left:18px;top:14px;color:#1f2023;pointer-events:none}
+.viewer .tag b{display:block;font:700 20px Archivo,sans-serif;letter-spacing:-.01em}
+.viewer .tag span{font-size:13px;color:#6b6d72}
+.viewer .hint{position:absolute;left:18px;bottom:12px;font-size:13px;color:#8a8c91;pointer-events:none}
+.viewer .vbtns{position:absolute;right:12px;top:12px;display:flex;gap:6px}
+.viewer .vbtns button{min-height:40px;padding:0 12px;border-radius:7px;border:1px solid #d9d8d4;background:rgba(255,255,255,.92);color:#1f2023;font:600 13px Inter,sans-serif;cursor:pointer}
+.viewer .vbtns button:hover{background:#fff;border-color:#1f2023}
+.viewer .status{position:absolute;inset:0;display:grid;place-items:center;color:#6b6d72;font-size:15px;background:#fff;text-align:center;padding:24px}
+.toast{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);background:#1f2023;color:#fff;font-size:13px;padding:8px 14px;border-radius:7px;opacity:0;transition:opacity .25s;pointer-events:none;white-space:nowrap}
+.toast.on{opacity:1}
+.spec{border:1px solid var(--line);border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:16px;background:var(--card)}
+.spec .price{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.fig-num{font-size:40px;font-weight:700}
+.spec dl{display:grid;grid-template-columns:auto 1fr;gap:8px 16px;margin:0;padding-block:14px;border-block:1px solid var(--line)}
+.spec dt{color:var(--mute)}
+.spec dd{margin:0;text-align:right;font-weight:600;white-space:nowrap}
+.spec ul{margin:0;padding-left:18px;display:grid;gap:4px}
+.spec .acts{display:grid;gap:8px;margin-top:auto}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:12px 10px;border-bottom:1px solid var(--line);vertical-align:middle}
+th{font-weight:600;color:var(--mute);font-size:13px}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+td button{min-height:40px;padding:0 14px;border-radius:7px;border:1px solid var(--line);background:transparent;color:var(--ink);font:600 14px Inter,sans-serif;cursor:pointer}
+td button:hover{border-color:var(--acc);color:var(--acc)}
+.amen{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 32px;margin-top:24px}
+.amen div{padding:18px 0;border-top:1px solid var(--line)}
+.amen p{margin:6px 0 0;color:var(--mute)}
+.hood{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:40px;align-items:start}
+.walk{display:grid;gap:0}
+.walk div{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid var(--line)}
+.walk b{font-weight:600;white-space:nowrap}
+.contact{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:40px;align-items:start}
+form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+label{display:grid;gap:6px;font-size:14px;font-weight:500}
+label.full{grid-column:1/-1}
+input,select,textarea{font:16px Inter,sans-serif;padding:11px 12px;border-radius:8px;border:1px solid color-mix(in srgb,var(--ink) 25%,transparent);background:var(--card);color:var(--ink);width:100%}
+textarea{min-height:96px;resize:vertical}
+.sent{grid-column:1/-1;margin:0;padding:12px 14px;border-radius:8px;background:var(--sand)}
+footer{border-top:1px solid var(--line)}
+footer .wrap{display:flex;justify-content:space-between;gap:12px 24px;flex-wrap:wrap;font-size:14px;color:var(--mute)}
+@media(max-width:900px){.plan{grid-template-columns:minmax(0,1fr)}.spec .acts{grid-template-columns:repeat(2,minmax(0,1fr))}.amen{grid-template-columns:repeat(2,minmax(0,1fr))}.hood,.contact{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){nav.top .links{display:none}.viewer{height:420px}.viewer .hint{display:none}.viewer .vbtns{top:auto;bottom:12px;right:12px}.amen{grid-template-columns:minmax(0,1fr)}form{grid-template-columns:minmax(0,1fr)}.spec .acts{grid-template-columns:minmax(0,1fr)}.tab{padding:0 12px}table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;text-align:right}.stack td::before{content:attr(data-l);color:var(--mute);text-align:left}}
+@media(prefers-reduced-motion:reduce){.toast{transition:none}}
+</style>
+</head>
+<body>
+<nav class="top band" style="padding-block:0"><div class="wrap">
+  <a class="logo" href="#plans" aria-label="Halden Yards home">
+    <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect x="2" y="9" width="11" height="19" fill="currentColor"/><rect x="15" y="2" width="13" height="26" fill="var(--acc)"/><rect x="18" y="7" width="3" height="3" fill="var(--bg)"/><rect x="23" y="7" width="3" height="3" fill="var(--bg)"/><rect x="18" y="13" width="3" height="3" fill="var(--bg)"/><rect x="23" y="13" width="3" height="3" fill="var(--bg)"/></svg>
+    Halden Yards
+  </a>
+  <div class="links"><a href="#plans">Floor plans</a><a href="#compare">Pricing</a><a href="#amenities">Amenities</a><a href="#neighborhood">Neighborhood</a></div>
+  <a class="btn" href="#contact">Schedule a tour</a>
+</div></nav>
+
+<main>
+<section class="band" id="plans"><div class="wrap">
+  <div class="head">
+    <div>
+      <h1>Find your floor plan</h1>
+      <p class="muted">Drag the model to look around each home. Every plan is drawn to scale, so the furniture shows how the rooms really fit.</p>
+    </div>
+    <div class="tabs" role="tablist" aria-label="Floor plans" id="tabs"></div>
+  </div>
+  <div class="plan">
+    <div class="viewer" id="viewer">
+      <div class="status" id="status">Loading the 3D model…</div>
+      <div class="tag"><b id="vName">The Birch</b><span id="vSub"></span></div>
+      <div class="vbtns"><button id="reset" type="button">Reset view</button><button id="dl" type="button">Download PNG</button></div>
+      <div class="hint">Drag to rotate · Scroll to zoom · Right-drag to pan</div>
+      <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    </div>
+    <aside class="spec" aria-live="polite">
+      <div>
+        <h2 id="sName">The Birch</h2>
+        <div class="muted" id="sLayout"></div>
+      </div>
+      <div class="price"><span class="fig-num" id="sRent"></span><span class="muted">/ month</span></div>
+      <dl id="sFacts"></dl>
+      <ul id="sFeat"></ul>
+      <div class="acts">
+        <a class="btn" href="#contact" id="sTour">Schedule a tour</a>
+        <a class="btn ghost" href="#compare">Compare all plans</a>
+      </div>
+    </aside>
+  </div>
+  <p class="small muted" style="margin:14px 0 0">Sample listing: Halden Yards is a fictional building. Plans, rents and dates are for illustration only.</p>
+</div></section>
+
+<section class="band sand" id="compare"><div class="wrap">
+  <h2>Three layouts, rents from $1,895</h2>
+  <p class="muted" style="margin:8px 0 20px">All homes include in-unit washer and dryer, 9-foot ceilings and wide-plank floors. Rent shown is for a 12-month lease.</p>
+  <div class="table-wrap"><table class="stack">
+    <thead><tr><th>Plan</th><th>Layout</th><th class="num">Size</th><th class="num">Rent from</th><th>Available</th><th></th></tr></thead>
+    <tbody id="cmp"></tbody>
+  </table></div>
+</div></section>
+
+<section class="band" id="amenities"><div class="wrap">
+  <h2>Shared spaces that work hard</h2>
+  <div class="amen">
+    <div><h3>Rooftop terrace</h3><p>Gas grills, shaded dining tables and a view of the river from the sixth floor.</p></div>
+    <div><h3>Fitness studio</h3><p>Open 24 hours, with free weights, rowers and a stretching room.</p></div>
+    <div><h3>Co-working lounge</h3><p>Bookable phone booths, a printer and fast building-wide Wi-Fi.</p></div>
+    <div><h3>Package room</h3><p>Smart lockers and cold storage for grocery deliveries.</p></div>
+    <div><h3>Bike room and EV charging</h3><p>Secure racks, a repair stand and 12 chargers in the garage.</p></div>
+    <div><h3>Pet friendly</h3><p>Up to two pets per home, with a pet wash station by the side entrance.</p></div>
+  </div>
+</div></section>
+
+<section class="band sand" id="neighborhood"><div class="wrap hood">
+  <div>
+    <h2>On a quiet street, close to everything</h2>
+    <p>Halden Yards sits one block from the riverside park in the Marlow district, between the market hall and the light rail line. Cafés, a grocer and a weekly farmers market are a short walk away.</p>
+    <p class="small muted">Walking times are sample figures.</p>
+  </div>
+  <div class="walk">
+    <div><span>Riverside park</span><b>3 min walk</b></div>
+    <div><span>Coffee and bakery</span><b>2 min walk</b></div>
+    <div><span>Grocery store</span><b>4 min walk</b></div>
+    <div><span>Light rail station</span><b>6 min walk</b></div>
+    <div><span>Downtown by train</span><b>12 min</b></div>
+  </div>
+</div></section>
+
+<section class="band" id="contact"><div class="wrap contact">
+  <div>
+    <h2>Come see it in person</h2>
+    <p>Tours run every day. Tell us which plan you like and when you want to move, and the leasing team will confirm a time.</p>
+    <div class="walk">
+      <div><span>Leasing office</span><b>Mon–Sat 9–6, Sun 11–4</b></div>
+      <div><span>Phone</span><b>(555) 014-2290</b></div>
+      <div><span>Email</span><b>leasing@haldenyards.example</b></div>
+    </div>
+  </div>
+  <form id="tourForm" novalidate>
+    <label>Full name<input id="fName" name="name" autocomplete="name" required></label>
+    <label>Email<input id="fEmail" name="email" type="email" autocomplete="email" required></label>
+    <label>Phone<input id="fPhone" name="phone" type="tel" autocomplete="tel"></label>
+    <label>Floor plan<select id="fPlan" name="plan"></select></label>
+    <label>Move-in date<input id="fDate" name="date" type="date"></label>
+    <label>Tour type<select id="fType" name="type"><option>In person</option><option>Self-guided</option><option>Video call</option></select></label>
+    <label class="full">Anything we should know?<textarea id="fMsg" name="msg" placeholder="Pets, parking, a preferred floor…"></textarea></label>
+    <div class="full" style="grid-column:1/-1"><button class="btn" type="submit">Request a tour</button></div>
+    <p class="sent" id="sent" hidden></p>
+  </form>
+</div></section>
+</main>
+
+<footer class="band" style="padding-block:24px"><div class="wrap">
+  <span>Halden Yards · 410 Marlow Street (sample address)</span>
+  <span>Sample site for illustration. Not a real property.</span>
+</div></footer>
+
+<script>
+{
+  // page data shared with the 3D module
+  window.PLANS = [
+    { id:'1-bed', tab:'1 Bed', name:'The Birch', layout:'1 bedroom · 1 bath', beds:1, baths:1, sqft:720, rent:1895, avail:'Now', deposit:500, dims:"30' × 24'",
+      feat:['Walk-in closet in the bedroom','Kitchen island with seating for three','Sliding door to a private balcony'] },
+    { id:'2-bed', tab:'2 Bed', name:'The Cedar', layout:'2 bedrooms · 2 baths', beds:2, baths:2, sqft:1200, rent:2650, avail:'Jan 15', deposit:750, dims:"40' × 30'",
+      feat:['Primary suite with walk-in closet and shower','Bedrooms on opposite sides of the hall','Open kitchen, dining and living room'] },
+    { id:'3-bed', tab:'3 Bed + Den', name:'The Linden', layout:'3 bedrooms + den · 2 baths', beds:3, baths:2, sqft:1530, rent:3375, avail:'Feb 1', deposit:1000, dims:"51' × 30'",
+      feat:['Den with a desk, good as a home office','Third bedroom off the den, away from the main hall','Corner unit with windows on three sides'] },
+  ];
+  const $ = s => document.getElementById(s);
+  const money = n => '$' + n.toLocaleString('en-US');
+  const tabs = $('tabs');
+  tabs.innerHTML = PLANS.map((p, i) => `<button class="tab" role="tab" id="tab-${p.id}" aria-selected="${i === 0}" tabindex="${i ? -1 : 0}">${p.tab}</button>`).join('');
+  $('cmp').innerHTML = PLANS.map(p => `<tr><td data-l="Plan"><b>${p.name}</b></td><td data-l="Layout">${p.layout}</td><td class="num" data-l="Size">${p.sqft.toLocaleString('en-US')} sq ft</td><td class="num" data-l="Rent from">${money(p.rent)}</td><td data-l="Available">${p.avail}</td><td data-l=""><button type="button" data-go="${p.id}">View in 3D</button></td></tr>`).join('');
+  $('fPlan').innerHTML = PLANS.map(p => `<option value="${p.id}">${p.name} (${p.tab})</option>`).join('') + '<option value="any">Not sure yet</option>';
+
+  let cur = null;
+  function show(id, scroll) {
+    const p = PLANS.find(q => q.id === id) || PLANS[0];
+    cur = p;
+    for (const b of tabs.children) { const on = b.id === 'tab-' + p.id; b.setAttribute('aria-selected', on); b.tabIndex = on ? 0 : -1; }
+    $('sName').textContent = p.name; $('vName').textContent = p.name;
+    $('sLayout').textContent = p.layout;
+    $('vSub').textContent = `${p.layout} · ${p.sqft.toLocaleString('en-US')} sq ft`;
+    $('sRent').textContent = money(p.rent);
+    $('sFacts').innerHTML = [['Bedrooms', p.beds], ['Bathrooms', p.baths], ['Size', p.sqft.toLocaleString('en-US') + ' sq ft'], ['Footprint', p.dims], ['Available', p.avail], ['Deposit', money(p.deposit)]]
+      .map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('');
+    $('sFeat').innerHTML = p.feat.map(f => `<li>${f}</li>`).join('');
+    $('fPlan').value = p.id;
+    if (location.hash.slice(1) !== p.id && PLANS.some(q => q.id === location.hash.slice(1) ) || scroll) history.replaceState(null, '', '#' + p.id);
+    window.dispatchEvent(new CustomEvent('plan', { detail: p }));
+    if (scroll) $('plans').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  }
+  window.currentPlan = () => cur;
+  tabs.addEventListener('click', e => { const b = e.target.closest('.tab'); if (b) show(b.id.slice(4), false), history.replaceState(null, '', '#' + b.id.slice(4)); });
+  tabs.addEventListener('keydown', e => {
+    if (!['ArrowLeft', 'ArrowRight'].includes(e.key)) return;
+    const i = PLANS.indexOf(cur), n = (i + (e.key === 'ArrowRight' ? 1 : -1) + PLANS.length) % PLANS.length;
+    show(PLANS[n].id); $('tab-' + PLANS[n].id).focus();
+  });
+  $('cmp').addEventListener('click', e => { const b = e.target.closest('[data-go]'); if (b) show(b.dataset.go, true); });
+  const fromHash = () => { const h = location.hash.slice(1); if (PLANS.some(p => p.id === h)) show(h); };
+  addEventListener('hashchange', fromHash);
+  show(PLANS.some(p => p.id === location.hash.slice(1)) ? location.hash.slice(1) : '1-bed');
+
+  $('tourForm').addEventListener('submit', e => {
+    e.preventDefault();
+    const name = $('fName').value.trim(), email = $('fEmail').value.trim(), s = $('sent');
+    s.hidden = false;
+    if (!name || !/^\S+@\S+\.\S+$/.test(email)) { s.textContent = 'Please add your name and a valid email address.'; return; }
+    const plan = $('fPlan').selectedOptions[0].textContent;
+    s.textContent = `Thanks, ${name}. This is a sample page, so your request for ${plan} was not sent anywhere.`;
+  });
+}
+</script>
+
+<script type="importmap">
+{ "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"
+} }
+</script>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+
+/* ============ LAYOUTS (1 unit = 1 foot; x west→east, z north→south) ============ */
+const H = 8, EXT = 0.5, INT = 0.35, DOOR_H = 6.8;
+const W_ = (sill, head) => ({ type: 'window', sill, head });
+
+const CORE2_INTERIOR = [   // shared by the 2- and 3-bedroom plans
+  { a:[0,11],  b:[21,11], t:INT, open:[{ from:8.5, to:11.5, type:'door', hinge:'start', swing:-1 }, { from:15.5, to:18.3, type:'door', hinge:'end', swing:-1 }] },
+  { a:[0,15],  b:[21,15], t:INT, open:[{ from:8.5, to:11.5, type:'door', hinge:'start', swing:+1 }] },
+  { a:[13,0],  b:[13,11], t:INT, open:[] },
+  { a:[13,15], b:[13,30], t:INT, open:[{ from:16, to:18.8, type:'door', hinge:'start', swing:-1 }, { from:22, to:24.8, type:'door', hinge:'start', swing:+1 }] },
+  { a:[13,20], b:[21,20], t:INT, open:[] },
+  { a:[21,0],  b:[21,11], t:INT, open:[] },
+  { a:[21,15], b:[21,30], t:INT, open:[] },
+];
+const CORE2_FLOORS = [[0,0,13,11,'wood'],[13,0,21,11,'tile'],[0,11,21,15,'wood'],[0,15,13,30,'wood'],[13,15,21,20,'wood'],[13,20,21,30,'tile'],[21,0,40,10,'tile'],[21,10,40,30,'wood']];
+const CORE2_LABELS = [['Bedroom 2',"13' × 11'",6.5,5.5],['Bath',"8' × 11'",17,7.5],['Entry','',4.5,13],['Primary Bedroom',"13' × 15'",6.5,21],['Closet','',17,17.5],['Primary Bath',"8' × 10'",16,25.5],['Kitchen',"19' × 10'",30.5,4.5],['Dining','',28.5,14],['Living Room',"19' × 14'",30.5,23]];
+
+const LAYOUTS = {
+  '1-bed': { W:30, D:24,
+    floors: [[0,0,12,13,'wood'],[0,13,8,24,'tile'],[8,13,12,24,'wood'],[12,0,30,9,'tile'],[12,9,30,24,'wood']],
+    walls: [
+      { a:[0,0],  b:[30,0],  t:EXT, open:[{ from:3, to:9, ...W_(3,7) }, { from:19, to:23, ...W_(3.6,7) }] },
+      { a:[0,24], b:[30,24], t:EXT, open:[{ from:1, to:4, ...W_(5,7) }, { from:8.5, to:11.5, type:'door', hinge:'start', swing:-1 }, { from:14, to:19, ...W_(2,7.2) }, { from:22, to:28, ...W_(0.05,7.2) }] },
+      { a:[0,0],  b:[0,24],  t:EXT, open:[] },
+      { a:[30,0], b:[30,24], t:EXT, open:[{ from:3, to:7, ...W_(3.6,7) }] },
+      { a:[0,13], b:[12,13], t:INT, open:[{ from:8.5, to:11.5, type:'door', hinge:'start', swing:-1 }] },
+      { a:[12,0], b:[12,24], t:INT, open:[{ from:15.5, to:22.5, type:'open' }] },
+      { a:[8,13], b:[8,24],  t:INT, open:[{ from:18, to:20.8, type:'door', hinge:'end', swing:-1 }] },
+    ],
+    labels: [['Bedroom',"12' × 13'",6,6.5],['Bath',"8' × 11'",4,18.5],['Entry','',10,18],['Kitchen',"18' × 9'",21,3.5],['Dining','',16.5,12.5],['Living Room',"18' × 15'",24.5,19]],
+    furnish: furnish1 },
+  '2-bed': { W:40, D:30, floors: CORE2_FLOORS,
+    walls: [
+      { a:[0,0],  b:[40,0],  t:EXT, open:[{ from:3.5, to:9.5, ...W_(3,7) }, { from:15, to:18, ...W_(5,7) }, { from:31, to:35, ...W_(3.6,7) }] },
+      { a:[0,30], b:[40,30], t:EXT, open:[{ from:14.2, to:16.6, ...W_(5,7) }, { from:25, to:37, ...W_(2,7.2) }] },
+      { a:[0,0],  b:[0,30],  t:EXT, open:[{ from:11.5, to:14.5, type:'door', hinge:'start', swing:+1 }, { from:17.5, to:25.5, ...W_(3,7) }] },
+      { a:[40,0], b:[40,30], t:EXT, open:[{ from:19, to:27, ...W_(0.05,7.2) }] },
+      ...CORE2_INTERIOR ],
+    labels: CORE2_LABELS, furnish: furnish2 },
+  '3-bed': { W:51, D:30, floors: [...CORE2_FLOORS, [40,0,51,16,'wood'], [40,16,51,30,'wood']],
+    walls: [
+      { a:[0,0],  b:[51,0],  t:EXT, open:[{ from:3.5, to:9.5, ...W_(3,7) }, { from:15, to:18, ...W_(5,7) }, { from:31, to:35, ...W_(3.6,7) }, { from:43, to:49, ...W_(3,7) }] },
+      { a:[0,30], b:[51,30], t:EXT, open:[{ from:14.2, to:16.6, ...W_(5,7) }, { from:25, to:37, ...W_(2,7.2) }, { from:46, to:50, ...W_(3,7) }] },
+      { a:[0,0],  b:[0,30],  t:EXT, open:[{ from:11.5, to:14.5, type:'door', hinge:'start', swing:+1 }, { from:17.5, to:25.5, ...W_(3,7) }] },
+      { a:[51,0], b:[51,30], t:EXT, open:[{ from:7, to:12, ...W_(3.2,7) }] },
+      { a:[40,0], b:[40,30], t:INT, open:[{ from:10.5, to:15.5, type:'open' }] },
+      { a:[40,16], b:[51,16], t:INT, open:[{ from:41.5, to:44.3, type:'door', hinge:'start', swing:+1 }] },
+      ...CORE2_INTERIOR ],
+    labels: [...CORE2_LABELS, ['Den',"11' × 16'",45.5,7], ['Bedroom 3',"11' × 14'",45.5,22.5]],
+    furnish: furnish3 },
+};
+
+/* ============ RENDERER ============ */
+const viewer = document.getElementById('viewer');
+const statusEl = document.getElementById('status');
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.toneMapping = THREE.NeutralToneMapping;
+renderer.toneMappingExposure = 0.98;
+renderer.setClearColor(0xffffff, 1);
+viewer.prepend(renderer.domElement);
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0xffffff);
+scene.add(new THREE.HemisphereLight(0xffffff, 0xd6d3cd, 1.5));
+const sun = new THREE.DirectionalLight(0xfffaf2, 2.8);
+sun.position.set(-22, 50, 30); sun.castShadow = true;
+sun.shadow.mapSize.set(4096, 4096);
+sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.03;
+scene.add(sun);
+const fill = new THREE.DirectionalLight(0xffffff, 0.5); fill.position.set(30, 25, -20); scene.add(fill);
+const ground = new THREE.Mesh(new THREE.PlaneGeometry(400, 400), new THREE.ShadowMaterial({ opacity: 0.1 }));
+ground.rotation.x = -Math.PI / 2; ground.position.y = -0.6; ground.receiveShadow = true; scene.add(ground);
+
+let model = new THREE.Group(); scene.add(model);
+
+/* ============ MATERIALS ============ */
+const std = (color, o = {}) => new THREE.MeshStandardMaterial({ color, roughness: 0.8, ...o });
+const M = {
+  wall: std(0xf6f6f4, { roughness: 0.95 }), wallTop: std(0x2c2d30, { roughness: 0.9 }),
+  white: std(0xf7f7f5, { roughness: 0.6 }), fabric: std(0xf0efeb, { roughness: 1 }), linen: std(0xe4e3de, { roughness: 1 }),
+  counter: std(0xe9e9e7, { roughness: 0.35 }), porcelain: std(0xffffff, { roughness: 0.25 }), basin: std(0xd9dfe2, { roughness: 0.3 }),
+  metal: std(0xb9bcbf, { roughness: 0.3, metalness: 0.7 }), dark: std(0x26272a, { roughness: 0.4 }), rug: std(0xe2e1dc, { roughness: 1 }),
+  mirror: std(0xdfe7ea, { roughness: 0.08, metalness: 0.5 }),
+  glass: new THREE.MeshStandardMaterial({ color: 0xcfe2ea, roughness: 0.05, transparent: true, opacity: 0.35, depthWrite: false }),
+  plant: std(0x8ea585, { roughness: 1, flatShading: true }), slab: std(0xdedcd8, { roughness: 1 }),
+};
+let seed = 7;
+const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+function canvasTex(size, draw, feet) {
+  const c = document.createElement('canvas'); c.width = c.height = size; draw(c.getContext('2d'), size);
+  const t = new THREE.CanvasTexture(c);
+  t.wrapS = t.wrapT = THREE.RepeatWrapping; t.colorSpace = THREE.SRGBColorSpace;
+  t.anisotropy = renderer.capabilities.getMaxAnisotropy(); t.userData.feet = feet; return t;
+}
+const woodTex = canvasTex(1024, (g, S) => {          // 8' square, 6" planks
+  const rows = 16, ph = S / rows;
+  g.fillStyle = '#bdbdba'; g.fillRect(0, 0, S, S);
+  for (let r = 0; r < rows; r++) {
+    let x = -rnd() * 500;
+    while (x < S) {
+      const len = 260 + rnd() * 420, l = 70 + rnd() * 9, xx = x < 0 ? x + S : x;
+      g.fillStyle = `hsl(40, 4%, ${l}%)`; g.fillRect(xx, r * ph, len, ph); g.fillRect(xx - S, r * ph, len, ph);
+      g.fillStyle = 'rgba(0,0,0,0.05)';
+      for (let k = 0; k < 6; k++) g.fillRect(xx, r * ph + 4 + rnd() * (ph - 8), len * (0.3 + rnd() * 0.7), 1.2);
+      g.fillStyle = 'rgba(0,0,0,0.18)'; g.fillRect(xx, r * ph, 2, ph);
+      x += len;
+    }
+    g.fillStyle = 'rgba(0,0,0,0.16)'; g.fillRect(0, r * ph, S, 2);
+  }
+}, 8);
+const tileTex = canvasTex(512, (g, S) => {          // 4' square, 12"×24" tiles
+  const tw = S / 2, th = S / 4;
+  g.fillStyle = '#c4c3bf'; g.fillRect(0, 0, S, S);
+  for (let r = 0; r < 4; r++) for (let c = -1; c < 3; c++) {
+    g.fillStyle = `hsl(40, 6%, ${88 + rnd() * 3}%)`;
+    g.fillRect(c * tw + (r % 2 ? tw / 2 : 0) + 2, r * th + 2, tw - 4, th - 4);
+  }
+}, 4);
+
+/* ============ HELPERS ============ */
+function mesh(geo, mat, cast = true) { const m = new THREE.Mesh(geo, mat); m.castShadow = cast; m.receiveShadow = true; return m; }
+function rb(w, h, d, mat, r = 0.08) { r = Math.min(r, w / 2 - 0.01, h / 2 - 0.01, d / 2 - 0.01); return mesh(new RoundedBoxGeometry(w, h, d, 3, Math.max(r, 0.005)), mat); }
+const box = (w, h, d, mat) => mesh(new THREE.BoxGeometry(w, h, d), mat);
+const cyl = (a, b, h, mat, seg = 24) => mesh(new THREE.CylinderGeometry(a, b, h, seg), mat);
+function at(o, x, y, z) { o.position.set(x, y, z); return o; }
+const FACING = { S: 0, E: Math.PI / 2, N: Math.PI, W: -Math.PI / 2 };
+function place(g, x, z, f = 'S') { g.position.set(x, 0, z); g.rotation.y = FACING[f]; model.add(g); return g; }
+
+/* ============ STRUCTURE ============ */
+const wallMats = top => [M.wall, M.wall, top ? M.wallTop : M.wall, M.wall, M.wall, M.wall];
+function buildWall({ a, b, t, open }) {
+  const horiz = a[1] === b[1], fixed = horiz ? a[1] : a[0];
+  const s0 = (horiz ? Math.min(a[0], b[0]) : Math.min(a[1], b[1])) - t / 2;
+  const s1 = (horiz ? Math.max(a[0], b[0]) : Math.max(a[1], b[1])) + t / 2;
+  const thin = horiz ? 'z' : 'x';
+  const seg = (sa, sb, y0, y1, mat) => {
+    if (sb - sa < 0.001 || y1 - y0 < 0.001) return null;
+    const len = sb - sa, mid = (sa + sb) / 2;
+    const m = mesh(horiz ? new THREE.BoxGeometry(len, y1 - y0, t) : new THREE.BoxGeometry(t, y1 - y0, len), mat || wallMats(Math.abs(y1 - H) < 1e-6));
+    m.position.set(horiz ? mid : fixed, (y0 + y1) / 2, horiz ? fixed : mid); model.add(m); return m;
+  };
+  let cur = s0;
+  for (const o of [...open].sort((p, q) => p.from - q.from)) {
+    seg(cur, o.from, 0, H);
+    if (o.type === 'window') {
+      seg(o.from, o.to, 0, o.sill); seg(o.from, o.to, o.head, H);
+      const g = seg(o.from, o.to, o.sill, o.head, M.glass); g.castShadow = false; g.scale[thin] = 0.15;
+      const fr = (sa, sb, y0, y1) => { const m = seg(sa, sb, y0, y1, M.white); if (m) m.scale[thin] = 0.35; };
+      fr(o.from, o.to, o.head - 0.12, o.head); fr(o.from, o.to, Math.max(o.sill, 0.01), o.sill + 0.12);
+      fr(o.from, o.from + 0.12, o.sill, o.head); fr(o.to - 0.12, o.to, o.sill, o.head);
+      const mid = (o.from + o.to) / 2; fr(mid - 0.06, mid + 0.06, o.sill, o.head);
+      if (o.sill > 1) { const sl = seg(o.from - 0.2, o.to + 0.2, o.sill - 0.08, o.sill, M.white); sl.scale[thin] = 1.6; }
+    } else if (o.type === 'open') {
+      seg(o.from, o.to, 7.2, H);
+    } else {
+      seg(o.from, o.to, DOOR_H, H);
+      const w = o.to - o.from, hingeS = o.hinge === 'end' ? o.to : o.from;
+      const ang = THREE.MathUtils.degToRad(80), dAlong = Math.cos(ang) * (o.hinge === 'end' ? -1 : 1), dNorm = Math.sin(ang) * o.swing;
+      const dx = horiz ? dAlong : dNorm, dz = horiz ? dNorm : dAlong;
+      const leaf = box(w - 0.1, DOOR_H - 0.05, 0.13, M.white);
+      leaf.position.set((horiz ? hingeS : fixed) + dx * w / 2, DOOR_H / 2, (horiz ? fixed : hingeS) + dz * w / 2);
+      leaf.rotation.y = -Math.atan2(dz, dx); model.add(leaf);
+      const knob = cyl(0.08, 0.08, 0.35, M.metal, 12); knob.rotation.x = Math.PI / 2;
+      knob.position.set(w / 2 - 0.4, 3 - DOOR_H / 2, 0); leaf.add(knob);
+    }
+    cur = o.to;
+  }
+  seg(cur, s1, 0, H);
+}
+
+/* ============ FURNITURE (built facing +z, origin at floor centre) ============ */
+function lamp(g, x, y, z) {
+  g.add(at(cyl(0.12, 0.25, 0.1, M.metal), x, y + 0.05, z));
+  g.add(at(cyl(0.04, 0.04, 0.9, M.metal, 8), x, y + 0.5, z));
+  g.add(at(cyl(0.38, 0.5, 0.7, M.fabric), x, y + 1.15, z));
+}
+function bed(w, l, pillows = 2) {
+  const g = new THREE.Group();
+  g.add(at(rb(w, 0.9, l, M.white, 0.1), 0, 0.45, 0));
+  g.add(at(rb(w - 0.15, 0.75, l - 0.45, M.fabric, 0.2), 0, 1.25, 0.18));
+  g.add(at(rb(w + 0.3, 4, 0.35, M.white, 0.12), 0, 2, -l / 2 + 0.17));
+  const pw = (w - 0.6) / pillows;
+  for (let i = 0; i < pillows; i++) g.add(at(rb(pw - 0.15, 0.45, 1.3, M.porcelain, 0.2), -w / 2 + 0.3 + pw * (i + 0.5), 1.78, -l / 2 + 1.15));
+  const dl = l * 0.62;
+  g.add(at(rb(w + 0.1, 0.3, dl, M.linen, 0.14), 0, 1.66, l / 2 - dl / 2 + 0.05));
+  g.add(at(rb(w + 0.14, 0.34, 0.7, M.fabric, 0.15), 0, 1.7, l / 2 - dl + 0.35));
+  return g;
+}
+function nightstand() { const g = new THREE.Group(); g.add(at(rb(1.7, 2, 1.4, M.white), 0, 1, 0)); g.add(at(box(1.3, 0.03, 0.02, M.linen), 0, 1.2, 0.71)); lamp(g, 0, 2, -0.1); return g; }
+function dresser(w, d = 1.6, h = 2.8) {
+  const g = new THREE.Group(); g.add(at(rb(w, h, d, M.white), 0, h / 2, 0));
+  const cols = w > 3.5 ? 2 : 1;
+  for (let r = 0; r < 3; r++) for (let c = 0; c < cols; c++) g.add(at(box(0.45, 0.06, 0.06, M.metal), cols === 1 ? 0 : (c ? 1 : -1) * w / 4, 0.5 + r * (h - 0.6) / 2.2, d / 2 + 0.02));
+  return g;
+}
+function sofa(w, d = 3.1) {
+  const g = new THREE.Group();
+  g.add(at(rb(w, 1.25, d, M.fabric, 0.15), 0, 0.75, 0));
+  g.add(at(rb(w, 1.7, 0.75, M.fabric, 0.2), 0, 1.95, -d / 2 + 0.375));
+  for (const s of [-1, 1]) g.add(at(rb(0.65, 2.1, d, M.fabric, 0.22), s * (w / 2 - 0.325), 1.15, 0));
+  const n = Math.max(1, Math.round((w - 1.3) / 2.4)), cw = (w - 1.3) / n;
+  for (let i = 0; i < n; i++) {
+    const x = -w / 2 + 0.65 + cw * (i + 0.5);
+    g.add(at(rb(cw - 0.06, 0.45, d - 0.85, M.porcelain, 0.18), x, 1.6, 0.35));
+    g.add(at(rb(cw - 0.1, 1.3, 0.5, M.porcelain, 0.2), x, 2.3, -d / 2 + 0.95));
+  }
+  if (w >= 4) for (const s of [-1, 1]) { const p = at(rb(1.1, 1.0, 0.35, M.linen, 0.15), s * (w / 2 - 1.3), 2.25, -d / 2 + 1.25); p.rotation.z = s * 0.15; g.add(p); }
+  return g;
+}
+function legs(g, w, d, h, inset = 0.15, r = 0.07, mat = M.white) { for (const sx of [-1, 1]) for (const sz of [-1, 1]) g.add(at(cyl(r, r, h, mat, 10), sx * (w / 2 - inset), h / 2, sz * (d / 2 - inset))); }
+function coffeeTable(w, d) {
+  const g = new THREE.Group();
+  g.add(at(rb(w, 0.15, d, M.white, 0.06), 0, 1.4, 0)); g.add(at(rb(w - 0.4, 0.08, d - 0.4, M.white, 0.03), 0, 0.45, 0));
+  legs(g, w, d, 1.35, 0.2, 0.06); g.add(at(cyl(0.35, 0.25, 0.4, M.linen), w / 4, 1.67, 0)); return g;
+}
+function tvStand(w) {
+  const g = new THREE.Group();
+  g.add(at(rb(w, 1.7, 1.4, M.white), 0, 0.85, 0));
+  for (const x of [-w / 3, 0, w / 3]) g.add(at(box(w / 3 - 0.08, 1.5, 0.02, M.linen), x, 0.85, 0.71));
+  g.add(at(box(1.2, 0.05, 0.6, M.dark), 0, 1.73, -0.1)); g.add(at(box(0.2, 0.4, 0.1, M.dark), 0, 1.95, -0.1));
+  const tw = w * 0.78; g.add(at(rb(tw, tw * 0.57, 0.12, M.dark, 0.03), 0, 2.15 + tw * 0.285, -0.15)); return g;
+}
+function chair() { const g = new THREE.Group(); g.add(at(rb(1.5, 0.18, 1.45, M.white, 0.06), 0, 1.5, 0)); g.add(at(rb(1.5, 1.5, 0.15, M.white, 0.06), 0, 2.3, -0.68)); legs(g, 1.5, 1.45, 1.45, 0.12, 0.05); return g; }
+function diningTable(w, d, x, z) {
+  const g = new THREE.Group();
+  g.add(at(rb(w, 0.16, d, M.white, 0.05), 0, 2.45, 0)); legs(g, w, d, 2.4, 0.3, 0.09);
+  g.add(at(cyl(0.3, 0.22, 0.7, M.porcelain), 0, 2.88, 0)); g.add(at(new THREE.Mesh(new THREE.IcosahedronGeometry(0.5, 0), M.plant), 0, 3.45, 0));
+  place(g, x, z);
+  const n = Math.round(w / 2.4);
+  for (let i = 0; i < n; i++) { const cx = x - w / 2 + (w / n) * (i + 0.5); place(chair(), cx, z - d / 2 - 0.35, 'S'); place(chair(), cx, z + d / 2 + 0.35, 'N'); }
+  place(chair(), x - w / 2 - 0.4, z, 'E'); place(chair(), x + w / 2 + 0.4, z, 'W');
+}
+function counter(w, d = 2.1, o = {}) {
+  const g = new THREE.Group(), ov = o.overhang || 0;
+  g.add(at(box(w, 2.85, d - 0.15, M.white), 0, 1.5, -0.08)); g.add(at(box(w - 0.1, 0.35, d - 0.4, M.linen), 0, 0.17, -0.2));
+  g.add(at(box(w, 0.13, d + ov, M.counter), 0, 3.0, ov / 2));
+  if (!o.noHandles) for (let x = -w / 2 + 0.75; x < w / 2 - 0.3; x += 1.5) g.add(at(box(0.45, 0.05, 0.05, M.metal), x, 2.55, d / 2 - 0.1));
+  return g;
+}
+function sinkOn(g, x, z) { g.add(at(box(2.3, 0.02, 1.4, M.basin), x, 3.075, z)); g.add(at(cyl(0.06, 0.08, 0.9, M.metal, 10), x, 3.5, z - 0.85)); g.add(at(box(0.08, 0.08, 0.6, M.metal), x, 3.92, z - 0.6)); }
+function stoveOn(g, x, z) {
+  g.add(at(box(2.5, 0.03, 1.7, M.dark), x, 3.08, z));
+  for (const [dx, dz] of [[-0.6, -0.4], [0.6, -0.4], [-0.6, 0.4], [0.6, 0.4]]) { const r = new THREE.Mesh(new THREE.RingGeometry(0.22, 0.3, 24), M.metal); r.rotation.x = -Math.PI / 2; r.position.set(x + dx, 3.1, z + dz); g.add(r); }
+}
+function fridge() { const g = new THREE.Group(); g.add(at(rb(3, 6.8, 2.6, M.white, 0.06), 0, 3.4, 0)); g.add(at(box(0.03, 6.6, 0.02, M.linen), 0, 3.4, 1.31)); for (const s of [-1, 1]) g.add(at(box(0.08, 2.2, 0.08, M.metal), s * 0.2, 3.8, 1.38)); return g; }
+function stool() { const g = new THREE.Group(); g.add(at(cyl(0.6, 0.6, 0.15, M.white), 0, 2.4, 0)); g.add(at(cyl(0.07, 0.07, 2.3, M.metal, 8), 0, 1.15, 0)); g.add(at(cyl(0.4, 0.45, 0.06, M.metal), 0, 0.03, 0)); return g; }
+function toilet() {
+  const g = new THREE.Group();
+  g.add(at(rb(1.65, 1.35, 0.7, M.porcelain, 0.1), 0, 2.15, -0.95));
+  const b = at(cyl(0.72, 0.5, 1.35, M.porcelain, 28), 0, 0.68, 0.15); b.scale.z = 1.35; g.add(b);
+  const s = at(cyl(0.74, 0.74, 0.08, M.white, 28), 0, 1.4, 0.15); s.scale.z = 1.35; g.add(s); return g;
+}
+function vanity(w, sinks = 1) {
+  const g = new THREE.Group(), d = 1.8;
+  g.add(at(rb(w, 2.75, d, M.white, 0.05), 0, 1.38, 0)); g.add(at(box(w + 0.1, 0.12, d + 0.05, M.counter), 0, 2.81, 0));
+  for (let i = 0; i < sinks; i++) {
+    const x = -w / 2 + (w / sinks) * (i + 0.5);
+    const b = at(cyl(0.6, 0.6, 0.02, M.basin, 28), x, 2.88, 0.1); b.scale.z = 0.7; g.add(b);
+    g.add(at(cyl(0.05, 0.06, 0.6, M.metal, 10), x, 3.15, -0.6));
+    g.add(at(rb(Math.min(2.4, w / sinks - 0.4), 2.6, 0.06, M.mirror, 0.02), x, 4.9, -d / 2 + 0.04));
+  }
+  return g;
+}
+function tub(w = 5, d = 2.6) {
+  const g = new THREE.Group(), h = 1.75, r = 0.35;
+  g.add(at(box(w, 0.4, d, M.porcelain), 0, 0.2, 0));
+  for (const s of [-1, 1]) { g.add(at(box(w, h, r, M.porcelain), 0, h / 2, s * (d / 2 - r / 2))); g.add(at(box(r, h, d, M.porcelain), s * (w / 2 - r / 2), h / 2, 0)); }
+  g.add(at(box(w - 2 * r, 0.02, d - 2 * r, M.basin), 0, 0.41, 0)); g.add(at(box(0.1, 0.1, 0.5, M.metal), -w / 2 + 0.6, 2.4, -d / 2 + 0.25)); return g;
+}
+function shower(w, d) {
+  const g = new THREE.Group();
+  g.add(at(box(w, 0.2, d, M.porcelain), 0, 0.1, 0)); g.add(at(cyl(0.12, 0.12, 0.02, M.metal), 0, 0.21, 0));
+  const gl = at(box(w, 6.5, 0.05, M.glass), 0, 3.45, d / 2); gl.castShadow = false; g.add(gl);
+  g.add(at(box(0.05, 6.5, 0.05, M.metal), -w / 2, 3.45, d / 2)); g.add(at(cyl(0.3, 0.3, 0.06, M.metal), 0, 6.5, -d / 2 + 0.5)); g.add(at(box(0.06, 0.06, 0.5, M.metal), 0, 6.55, -d / 2 + 0.25)); return g;
+}
+function rug(w, d) { const g = new THREE.Group(); const r = box(w, 0.04, d, M.rug); r.castShadow = false; g.add(at(r, 0, 0.03, 0)); return g; }
+function plant(s = 1) {
+  const g = new THREE.Group(); g.add(at(cyl(0.55 * s, 0.42 * s, 1.1 * s, M.porcelain), 0, 0.55 * s, 0));
+  for (let i = 0; i < 6; i++) { const a = i * 1.05, rr = 0.35 * s; const m = at(new THREE.Mesh(new THREE.IcosahedronGeometry((0.5 + (i % 3) * 0.12) * s, 0), M.plant), Math.cos(a) * rr, (1.7 + (i % 3) * 0.45) * s, Math.sin(a) * rr); m.castShadow = true; g.add(m); }
+  return g;
+}
+function shelving(w, d = 1.5, h = 6.5) {
+  const g = new THREE.Group();
+  g.add(at(box(w, h, 0.08, M.white), 0, h / 2, -d / 2 + 0.04));
+  for (const s of [-1, 1]) g.add(at(box(0.08, h, d, M.white), s * (w / 2 - 0.04), h / 2, 0));
+  for (const y of [0.3, 4.6, 6.4]) g.add(at(box(w, 0.08, d, M.white), 0, y, 0));
+  g.add(at(cyl(0.03, 0.03, w - 0.2, M.metal, 8).rotateZ(Math.PI / 2), 0, 4.3, 0));
+  let i = 0; for (let x = -w / 2 + 0.4; x < w / 2 - 0.3; x += 0.28) g.add(at(box(0.08, 2.4, d - 0.4, (i++ % 3) ? M.fabric : M.linen), x, 3.0, 0.05));
+  return g;
+}
+function desk(w, d) {
+  const g = new THREE.Group();
+  g.add(at(rb(w, 0.15, d, M.white, 0.04), 0, 2.45, 0)); legs(g, w, d, 2.4, 0.15, 0.06, M.metal);
+  g.add(at(rb(2.2, 1.3, 0.08, M.dark, 0.03), -0.5, 3.6, -d / 2 + 0.45)); g.add(at(box(0.15, 0.6, 0.15, M.dark), -0.5, 2.8, -d / 2 + 0.45));
+  lamp(g, w / 2 - 0.6, 2.52, -d / 2 + 0.5); return g;
+}
+const bench = () => { const g = new THREE.Group(); g.add(at(rb(5, 1.5, 1.4, M.fabric, 0.12), 0, 0.75, 0)); return g; };
+
+function furnish1() {
+  place(bed(5, 6.8), 3.65, 6.5, 'E'); place(nightstand(), 1.0, 3.0, 'E'); place(nightstand(), 1.0, 10.0, 'E');
+  place(dresser(4), 3.5, 12.0, 'N'); place(shelving(4.5, 1.6), 11.0, 3.5, 'W');
+  place(tub(5, 2.6), 2.75, 22.45, 'N'); place(vanity(3.2), 1.15, 16.5, 'E'); place(toilet(), 5.5, 14.4, 'S');
+  const north = counter(13.55); sinkOn(north, 21 - 22.975, 0.05); stoveOn(north, 26.5 - 22.975, 0.05); place(north, 22.975, 1.3, 'S');
+  place(fridge(), 14.5, 1.55, 'S');
+  for (const [x0, x1] of [[16.2, 19], [23.2, 25.2], [27.8, 29.75]]) model.add(at(rb(x1 - x0, 2.4, 1.1, M.white, 0.03), (x0 + x1) / 2, 6.0, 0.8));
+  model.add(at(rb(2.4, 0.9, 1.7, M.metal, 0.05), 26.5, 6.4, 1.1));
+  place(counter(6, 2.6, { overhang: 1, noHandles: true }), 21.5, 5.2, 'S');
+  for (const x of [19.5, 21.5, 23.5]) place(stool(), x, 8.1);
+  diningTable(4, 3, 16.5, 12.5);
+  place(rug(8, 9), 25.3, 16.5); place(tvStand(6), 29.05, 16.5, 'W'); place(coffeeTable(4, 2.2), 25.3, 16.5, 'W');
+  place(sofa(7.5), 21.6, 16.5, 'E'); place(sofa(3.2, 3.0), 17, 21.6, 'N');
+  place(plant(1), 29.1, 23.1); place(plant(0.8), 11.3, 13.8);
+}
+function furnish2() {
+  place(bed(5, 6.8), 3.65, 5.5, 'E'); place(nightstand(), 1.0, 1.95, 'E'); place(nightstand(), 1.0, 9.05, 'E');
+  place(dresser(4.5), 12.0, 4.5, 'W'); place(rug(4, 6.5), 8.4, 5.5);
+  place(tub(5, 2.6), 15.7, 1.55, 'S'); place(vanity(3.2), 14.1, 6.5, 'E'); place(toilet(), 19.6, 5.6, 'W');
+  place(bed(6.4, 7, 3), 6.5, 26.25, 'N'); place(nightstand(), 2.35, 29.0, 'N'); place(nightstand(), 10.65, 29.0, 'N');
+  place(dresser(5.2), 4.2, 16.0, 'S'); place(rug(8.5, 5.5), 6.5, 21.6); place(bench(), 6.5, 21.9); place(plant(0.9), 12.0, 17.0);
+  place(shelving(5.5, 1.4), 17.8, 15.95, 'S'); place(shelving(5.5, 1.4), 17.8, 19.05, 'N');
+  place(vanity(4.2, 2), 19.9, 23.0, 'W'); place(shower(3.9, 3.5), 18.8, 28.0, 'N'); place(toilet(), 14.6, 28.5, 'N');
+  const north = counter(15.25); sinkOn(north, 33 - 32.125, 0.05); stoveOn(north, 28 - 32.125, 0.05); place(north, 32.125, 1.3, 'S');
+  place(counter(5.65), 38.7, 5.17, 'W'); place(fridge(), 22.8, 1.55, 'S');
+  for (const [x0, x1] of [[24.5, 26.6], [29.4, 30.6], [35.4, 37.5]]) model.add(at(rb(x1 - x0, 2.4, 1.1, M.white, 0.03), (x0 + x1) / 2, 6.0, 0.8));
+  model.add(at(rb(2.4, 0.9, 1.7, M.metal, 0.05), 28, 6.4, 1.1));
+  place(counter(7.5, 2.6, { overhang: 1, noHandles: true }), 30.5, 5.9, 'S');
+  for (const x of [28.5, 30.5, 32.5]) place(stool(), x, 8.9);
+  diningTable(6, 3.4, 28.5, 14.6);
+  place(rug(9, 11), 28, 23.2); place(tvStand(6), 21.9, 23.2, 'E'); place(coffeeTable(4.2, 2.3), 28, 23.2, 'E');
+  place(sofa(8.5), 33.4, 23.2, 'W'); place(sofa(3.2, 3.0), 27.5, 28.0, 'N');
+  place(plant(1.1), 38.8, 28.6); place(plant(0.9), 22.6, 28.6); place(plant(0.8), 20.3, 13.0);
+}
+function furnish3() {
+  furnish2();
+  place(desk(5, 2.2), 46, 1.35, 'S'); place(chair(), 46, 3.3, 'N'); place(sofa(6), 49.2, 9.5, 'W');
+  place(shelving(4, 1.2), 48, 15.15, 'N'); place(plant(0.9), 41.2, 1.3);
+  place(bed(4.7, 6.7), 47.4, 23, 'W'); place(nightstand(), 50.0, 19.65, 'W'); place(nightstand(), 50.0, 26.35, 'W');
+  place(dresser(4), 43.5, 29.0, 'N'); place(rug(4, 6), 42.6, 23);
+}
+
+/* ============ LABELS (sprites, so they appear in the PNG) ============ */
+function makeLabel(name, dims) {
+  const s = 2, c = document.createElement('canvas'), g = c.getContext('2d');
+  const f1 = `600 ${26 * s}px Archivo, Inter, Helvetica, Arial, sans-serif`, f2 = `400 ${19 * s}px Inter, Helvetica, Arial, sans-serif`;
+  g.font = f1; const w1 = g.measureText(name.toUpperCase()).width + name.length * 1.5 * s;
+  g.font = f2; const w2 = dims ? g.measureText(dims).width : 0;
+  const pad = 22 * s, Wc = Math.max(w1, w2) + pad * 2, Hc = (dims ? 78 : 52) * s;
+  c.width = Wc; c.height = Hc;
+  g.fillStyle = 'rgba(255,255,255,0.93)'; g.beginPath(); g.roundRect(1, 1, Wc - 2, Hc - 2, 12 * s); g.fill();
+  g.strokeStyle = 'rgba(43,44,47,0.15)'; g.lineWidth = 2; g.stroke();
+  g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = '#2b2c2f'; g.font = f1;
+  if ('letterSpacing' in g) g.letterSpacing = `${1.5 * s}px`;
+  g.fillText(name.toUpperCase(), Wc / 2, dims ? 28 * s : Hc / 2 + 1);
+  if (dims) { if ('letterSpacing' in g) g.letterSpacing = '0px'; g.fillStyle = '#7a7b7e'; g.font = f2; g.fillText(dims, Wc / 2, 56 * s); }
+  const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace;
+  const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, depthTest: false, transparent: true }));
+  const k = 1 / (36 * s); sp.scale.set(Wc * k, Hc * k, 1); sp.renderOrder = 10; return sp;
+}
+
+/* ============ BUILD A PLAN ============ */
+const shared = new Set([...Object.values(M), woodTex, tileTex]);
+function disposeModel() {
+  model.traverse(o => {
+    o.geometry?.dispose();
+    for (const m of [o.material].flat()) if (m && !shared.has(m)) { m.map?.dispose(); m.dispose(); }
+  });
+  scene.remove(model);
+}
+let L = null;
+function build(id) {
+  L = LAYOUTS[id];
+  disposeModel(); model = new THREE.Group(); model.position.set(-L.W / 2, 0, -L.D / 2); scene.add(model);
+  seed = 11;
+  const slab = box(L.W + EXT, 0.6, L.D + EXT, M.slab); slab.castShadow = false; model.add(at(slab, L.W / 2, -0.3, L.D / 2));
+  for (const [x0, z0, x1, z1, kind] of L.floors) {
+    const w = x1 - x0, d = z1 - z0, base = kind === 'wood' ? woodTex : tileTex, t = base.clone();
+    t.needsUpdate = true; t.repeat.set(w / base.userData.feet, d / base.userData.feet);
+    const f = new THREE.Mesh(new THREE.PlaneGeometry(w, d), new THREE.MeshStandardMaterial({ map: t, roughness: kind === 'wood' ? 0.75 : 0.4 }));
+    f.rotation.x = -Math.PI / 2; f.position.set(x0 + w / 2, 0.01, z0 + d / 2); f.receiveShadow = true; model.add(f);
+  }
+  L.walls.forEach(buildWall);
+  L.furnish();
+  for (const [n, d, x, z] of L.labels) model.add(at(makeLabel(n, d), x, H + 2.2, z));
+  const r = Math.max(L.W, L.D) / 2 + 8;
+  Object.assign(sun.shadow.camera, { left: -r, right: r, top: r, bottom: -r, near: 1, far: 160 }); sun.shadow.camera.updateProjectionMatrix();
+  resetView();
+}
+
+/* ============ CAMERA ============ */
+const camera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0.1, 1000);
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.enableDamping = true; controls.minZoom = 0.4; controls.maxZoom = 8; controls.zoomToCursor = true;
+controls.maxPolarAngle = THREE.MathUtils.degToRad(85);
+const AZ = THREE.MathUtils.degToRad(35), EL = THREE.MathUtils.degToRad(52);
+function size() {
+  const w = viewer.clientWidth, h = viewer.clientHeight, a = w / h, fh = 24;
+  renderer.setSize(w, h, false);
+  Object.assign(camera, { left: -fh * a, right: fh * a, top: fh, bottom: -fh }); camera.updateProjectionMatrix();
+}
+function resetView() {
+  if (!L) return;
+  const R = 150; controls.target.set(0, 2, 0);
+  camera.position.set(Math.sin(AZ) * Math.cos(EL) * R, Math.sin(EL) * R + 2, Math.cos(AZ) * Math.cos(EL) * R);
+  camera.zoom = 1; camera.lookAt(controls.target); camera.updateProjectionMatrix(); camera.updateMatrixWorld();
+  const v = new THREE.Vector3(); let a = 1e9, b = -1e9, c = 1e9, d = -1e9;
+  for (const x of [-L.W / 2, L.W / 2]) for (const z of [-L.D / 2, L.D / 2]) for (const y of [0, H + 3]) {
+    v.set(x, y, z).applyMatrix4(camera.matrixWorldInverse); a = Math.min(a, v.x); b = Math.max(b, v.x); c = Math.min(c, v.y); d = Math.max(d, v.y);
+  }
+  const padTop = 70 / viewer.clientHeight;   // leave room for the plan name in the corner
+  camera.zoom = Math.min(0.9 * (camera.right - camera.left) / (b - a), (0.9 - padTop) * (camera.top - camera.bottom) / (d - c));
+  camera.updateProjectionMatrix(); controls.target.y = 2 + (d - c) * padTop * 0.35; controls.update();
+}
+const ro = new ResizeObserver(() => { size(); }); ro.observe(viewer);
+size();
+document.getElementById('reset').addEventListener('click', resetView);
+
+/* ============ DOWNLOAD PNG ============ */
+const toastEl = document.getElementById('toast');
+let toastT; const toast = m => { toastEl.textContent = m; toastEl.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => toastEl.classList.remove('on'), 2600); };
+let saver = null; const inClaude = !!(window.claude && window.claude.use);
+if (inClaude) window.claude.use('downloads').then(d => { saver = d; }).catch(() => {});
+document.getElementById('dl').addEventListener('click', () => {
+  const p = window.currentPlan(), oldPR = renderer.getPixelRatio(), w = viewer.clientWidth, h = viewer.clientHeight;
+  const maxDim = Math.min(renderer.capabilities.maxTextureSize, 8192);
+  renderer.setPixelRatio(Math.max(oldPR, Math.min(4000 / w, maxDim / w, maxDim / h)));
+  renderer.setSize(w, h, false); renderer.render(scene, camera);
+  const src = renderer.domElement, out = document.createElement('canvas'); out.width = src.width; out.height = src.height;
+  const g = out.getContext('2d'), k = src.width / w;
+  g.fillStyle = '#fff'; g.fillRect(0, 0, out.width, out.height); g.drawImage(src, 0, 0);
+  g.textBaseline = 'top'; g.fillStyle = '#1f2023'; g.font = `700 ${20 * k}px Archivo, Inter, sans-serif`; g.fillText(`${p.name} · Halden Yards`, 18 * k, 16 * k);
+  g.fillStyle = '#6b6d72'; g.font = `400 ${13 * k}px Inter, sans-serif`; g.fillText(`${p.layout} · ${p.sqft.toLocaleString('en-US')} sq ft`, 18 * k, 44 * k);
+  renderer.setPixelRatio(oldPR); renderer.setSize(w, h, false);
+  const filename = `${p.name.replace(/\s+/g, '-')}-${p.id}-3D-floor-plan.png`;
+  out.toBlob(async blob => {
+    if (saver) {
+      try { await saver.save({ filename, data: blob }); toast('Image saved'); }
+      catch (e) { toast(e && e.code === 'declined' ? 'Download cancelled' : "Downloads aren't available here"); }
+    } else if (!inClaude) {
+      const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = filename; a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 2000); toast('Image saved');
+    } else toast("Downloads aren't available in this view");
+  }, 'image/png');
+});
+
+/* ============ START ============ */
+addEventListener('plan', e => build(e.detail.id));
+build(window.currentPlan().id);
+statusEl.remove();
+renderer.setAnimationLoop(() => { controls.update(); renderer.render(scene, camera); });
+window.__ready = true;
+</script>
+<script>
+// if three.js can't load (offline), say so instead of leaving a blank box
+setTimeout(() => { if (!window.__ready) { const s = document.getElementById('status'); if (s) s.textContent = 'The 3D model needs an internet connection to load three.js.'; } }, 15000);
+</script>
+</body>
+</html>

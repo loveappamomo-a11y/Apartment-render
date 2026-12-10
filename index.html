@@ -255,6 +255,8 @@ section{position:relative}
 .tc-intro h2{max-width:680px}
 .who{display:inline-flex;align-items:center;gap:12px;margin:-16px 0 32px;padding:4px 12px 4px 4px;border-radius:999px;background:var(--tc2);border:1px solid var(--tcline);font-size:14px;line-height:20px;color:var(--tcink)}
 .who[hidden]{display:none}
+.who .avs{display:flex}
+.who .avs .av+.av{margin-left:-8px;box-shadow:0 0 0 2px var(--tc2)}
 .who .av{width:32px;height:32px;border-radius:999px;background:var(--tc3);display:grid;place-items:center;font-weight:600;color:var(--tc)}
 .who a{color:#fff;text-underline-offset:3px}
 .tourframe{position:relative;aspect-ratio:16/9;border-radius:24px;overflow:hidden;background:var(--tc2);border:1px solid var(--tcline)}
@@ -733,9 +735,12 @@ footer .fine a{color:#fff}
 <script>
 {
   // ===== TourCraft 3D contact details: fill these in =====
-  // name and area show as "Run by NAME, local to the AREA area" in the TourCraft section.
+  // people and area show as "Run by NAME and NAME, local to the AREA area"; each person's phone is listed by the form.
   // tour: paste a Matterport share link (https://my.matterport.com/show/?m=...) to show the walkthrough tour section.
-  const TOURCRAFT = { name: 'Brandon Lee', email: 'tourcraft3d@gmail.com', phone: '(608) 225-6286', area: 'Sun Prairie', tour: '' };
+  const TOURCRAFT = {
+    people: [{ name: 'Brandon Lee', phone: '(608) 225-6286' }, { name: 'Ethan Yang', phone: '(608) 209-0064' }],
+    email: 'tourcraft3d@gmail.com', area: 'Sun Prairie', tour: '',
+  };
 
   window.PLANS = [
     { id:'1-bed', tab:'1 Bed', name:'The Birch', layout:'1 bedroom · 1 bath', beds:1, baths:1, sqft:720, rent:1895, avail:'Now', deposit:500, dims:"30' × 24'",
@@ -871,9 +876,12 @@ footer .fine a{color:#fff}
     s.textContent = `Thanks, ${$('fName').value.trim()}. This is a sample page, so your request for ${$('fPlan').selectedOptions[0].textContent} was not sent.`;
   });
   // who we are
-  if (TOURCRAFT.name) {
-    const who = $('tcWho'), tel = TOURCRAFT.phone.replace(/[^\d+]/g, '');
-    who.innerHTML = `<span class="av" aria-hidden="true">${esc(TOURCRAFT.name.trim()[0].toUpperCase())}</span><span>Run by ${esc(TOURCRAFT.name)}${TOURCRAFT.area ? `, local to the ${esc(TOURCRAFT.area)} area` : ''}${TOURCRAFT.phone ? ` · <a href="tel:${esc(tel)}">${esc(TOURCRAFT.phone)}</a>` : ''}</span>`;
+  const team = TOURCRAFT.people.filter(p => p.name);
+  const telLink = ph => `<a href="tel:${esc(ph.replace(/[^\d+]/g, ''))}">${esc(ph)}</a>`;
+  if (team.length) {
+    const who = $('tcWho');
+    const names = team.map(p => esc(p.name)).join(' and ');
+    who.innerHTML = `<span class="avs" aria-hidden="true">${team.map(p => `<span class="av">${esc(p.name.trim()[0].toUpperCase())}</span>`).join('')}</span><span>Run by ${names}${TOURCRAFT.area ? `, local to the ${esc(TOURCRAFT.area)} area` : ''}</span>`;
     who.hidden = false;
   }
   // walkthrough tour embed
@@ -883,8 +891,9 @@ footer .fine a{color:#fff}
     f.title = 'Walkthrough tour'; f.loading = 'lazy'; f.allow = 'fullscreen; xr-spatial-tracking'; f.allowFullscreen = true;
     $('tourFrame').append(f); $('tour').hidden = false;
   }
-  const rows = [['Studio', 'TourCraft 3D'], TOURCRAFT.name && ['Contact', TOURCRAFT.name], ['Email', TOURCRAFT.email || 'Coming soon'], TOURCRAFT.phone && ['Phone', TOURCRAFT.phone], TOURCRAFT.area && ['Area', TOURCRAFT.area]].filter(Boolean);
-  $('tcInfo').innerHTML = rows.map(([k, v]) => `<div><span>${k}</span><b>${k === 'Email' && TOURCRAFT.email ? `<a href="mailto:${esc(v)}">${esc(v)}</a>` : esc(v)}</b></div>`).join('');
+  const rows = [['Studio', 'TourCraft 3D'], ...team.map(p => [esc(p.name), p.phone ? telLink(p.phone) : 'TourCraft 3D']),
+    ['Email', TOURCRAFT.email ? `<a href="mailto:${esc(TOURCRAFT.email)}">${esc(TOURCRAFT.email)}</a>` : 'Coming soon'], TOURCRAFT.area && ['Area', esc(TOURCRAFT.area)]].filter(Boolean);
+  $('tcInfo').innerHTML = rows.map(([k, v]) => `<div><span>${k}</span><b>${v}</b></div>`).join('');
   // pricing card buttons pick that service in the form
   const PICK = { '3D floor plan': '3D floor plans', 'Walkthrough tour': 'Walkthrough tours', 'Full package': 'Full package' };
   document.querySelectorAll('.pc a[href="#tc-contact"]').forEach(btn => btn.addEventListener('click', () => {

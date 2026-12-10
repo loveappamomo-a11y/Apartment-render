@@ -2,8 +2,9 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Halden Yards floor plans</title>
-<meta name="claude:search" content="A sample apartment community website with interactive 3D dollhouse floor plans for a one, two and three bedroom unit. Visitors switch plans with tabs, rotate and zoom the roofless isometric model, compare rents and sizes, read about amenities and request a tour. Clean white architectural look with charcoal walls and a cobalt accent, like a leasing website's floor plan page.">
+<title>TourCraft 3D sample site</title>
+<meta name="claude:search" content="A sample apartment website by TourCraft 3D, a studio that turns flat floor plans into interactive 3D dollhouse models. It shows a fictional building with one, two and three bedroom plans to rotate and zoom, a before and after of a 2D plan and its 3D version, services, starting prices and a form to request a free sample. Clean white architectural look with charcoal walls and a cobalt accent.">
+<meta name="description" content="Sample apartment website by TourCraft 3D: interactive 3D floor plans, walk-through tours, photos and website updates for apartment communities.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -91,12 +92,57 @@ textarea{min-height:96px;resize:vertical}
 .sent{grid-column:1/-1;margin:0;padding:12px 14px;border-radius:8px;background:var(--sand)}
 footer{border-top:1px solid var(--line)}
 footer .wrap{display:flex;justify-content:space-between;gap:12px 24px;flex-wrap:wrap;font-size:14px;color:var(--mute)}
+.tc-bar{background:#17181b;color:#f4f3ef}
+.tc-bar .wrap{display:flex;align-items:center;justify-content:space-between;gap:8px 20px;flex-wrap:wrap;padding-block:10px}
+.tc-bar p{margin:0;font-size:15px}
+.tc-bar b{font-weight:700}
+.btn.light{background:#ffffff;color:#17181b;border-color:#ffffff;min-height:40px}
+.tc{background:#17181b;color:#e9e8e4}
+.tc h2,.tc h3{color:#ffffff}
+.tc .muted{color:#a9abb0}
+.tc .lead{max-width:62ch;margin:10px 0 0}
+.tc + .tc{padding-top:0}
+.tc-sep{border-top:1px solid #2f3136;padding-top:clamp(28px,4vw,56px)}
+.ba{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:28px}
+.ba figure{margin:0;background:#ffffff;border-radius:12px;overflow:hidden;position:relative}
+.ba img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:contain}
+.ba figcaption{position:absolute;left:12px;top:12px;background:#17181b;color:#ffffff;font-size:13px;font-weight:600;padding:6px 10px;border-radius:6px}
+.ba figure.after figcaption{background:#2346d0}
+.ba-foot{display:flex;align-items:center;gap:12px 20px;flex-wrap:wrap;margin-top:18px}
+.svc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 28px;margin-top:24px}
+.svc div{border-top:2px solid #8aa2ff;padding-top:14px}
+.svc p{margin:6px 0 0;color:#c4c5c9}
+.prices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:24px}
+.prices article{border:1px solid #34363c;border-radius:12px;padding:22px;display:flex;flex-direction:column;gap:10px;background:#1e1f23}
+.prices article.best{border-color:#8aa2ff;box-shadow:inset 0 0 0 1px #8aa2ff}
+.prices .from{font-size:13px;color:#a9abb0}
+.prices .amt{font:700 38px/1 Archivo,Inter,sans-serif;letter-spacing:-.02em;color:#ffffff}
+.prices .amt small{font:500 15px Inter,sans-serif;color:#a9abb0;letter-spacing:0}
+.prices p{margin:0;color:#c4c5c9}
+.prices .badge{align-self:start;font-size:13px;font-weight:600;color:#0d1330;background:#8aa2ff;padding:3px 9px;border-radius:99px}
+.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:start}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.facts div{border-top:1px solid #34363c;padding-top:12px}
+.facts b{display:block;font:700 30px/1.1 Archivo,Inter,sans-serif;color:#ffffff}
+.facts span{font-size:14px;color:#a9abb0}
+.tc .contact .walk div{border-color:#34363c}
+.tc input,.tc select,.tc textarea{background:#232428;color:#f4f3ef;border-color:#45474d}
+.tc input[type=file]{padding:9px}
+.tc .sent{background:#232428;color:#f4f3ef}
+.tc .btn{background:#8aa2ff;border-color:#8aa2ff;color:#0d1330}
+.tc .btn.ghost{background:transparent;color:#ffffff;border-color:#45474d}
+@media(max-width:900px){.svc{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 28px}.prices{grid-template-columns:minmax(0,1fr)}.about{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.ba{grid-template-columns:minmax(0,1fr)}.svc{grid-template-columns:minmax(0,1fr)}.facts b{font-size:24px}}
 @media(max-width:900px){.plan{grid-template-columns:minmax(0,1fr)}.spec .acts{grid-template-columns:repeat(2,minmax(0,1fr))}.amen{grid-template-columns:repeat(2,minmax(0,1fr))}.hood,.contact{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){nav.top .links{display:none}.viewer{height:420px}.viewer .hint{display:none}.viewer .vbtns{top:auto;bottom:12px;right:12px}.amen{grid-template-columns:minmax(0,1fr)}form{grid-template-columns:minmax(0,1fr)}.spec .acts{grid-template-columns:minmax(0,1fr)}.tab{padding:0 12px}table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;text-align:right}.stack td::before{content:attr(data-l);color:var(--mute);text-align:left}}
 @media(prefers-reduced-motion:reduce){.toast{transition:none}}
 </style>
 </head>
 <body>
+<div class="tc-bar band" style="padding-block:0" role="region" aria-label="About this sample"><div class="wrap">
+  <p><b>Sample site by TourCraft 3D.</b> This could be your building.</p>
+  <a class="btn light" href="#tc-contact">Get a free sample</a>
+</div></div>
 <nav class="top band" style="padding-block:0"><div class="wrap">
   <a class="logo" href="#plans" aria-label="Halden Yards home">
     <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect x="2" y="9" width="11" height="19" fill="currentColor"/><rect x="15" y="2" width="13" height="26" fill="var(--acc)"/><rect x="18" y="7" width="3" height="3" fill="var(--bg)"/><rect x="23" y="7" width="3" height="3" fill="var(--bg)"/><rect x="18" y="13" width="3" height="3" fill="var(--bg)"/><rect x="23" y="13" width="3" height="3" fill="var(--bg)"/></svg>
@@ -198,11 +244,73 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px 24px;flex-wrap:
     <p class="sent" id="sent" hidden></p>
   </form>
 </div></section>
+<section class="band tc" id="tourcraft" aria-labelledby="tc-title"><div class="wrap">
+  <h2 id="tc-title">From a flat floor plan to a home renters can explore</h2>
+  <p class="lead muted">Everything above is a sample made by TourCraft 3D. Here is the same 2-bedroom unit as most apartment websites show it, and as TourCraft 3D rebuilds it.</p>
+  <div class="ba">
+    <figure><img src="assets/before-2d.svg" alt="Flat black-and-white 2D floor plan of a 2-bedroom, 2-bath unit, 40 by 30 feet" width="960" height="720"><figcaption>Before: the usual 2D plan</figcaption></figure>
+    <figure class="after"><img src="assets/after-3d.jpg" alt="The same unit as a 3D dollhouse model with furniture in every room, seen from above" width="1440" height="1080"><figcaption>After: TourCraft 3D</figcaption></figure>
+  </div>
+  <div class="ba-foot">
+    <a class="btn" href="#2-bed" id="tryCedar">Try this plan in 3D</a>
+    <span class="muted small">Same unit, same dimensions. The 3D version can be rotated, zoomed and saved as an image.</span>
+  </div>
+</div></section>
+
+<section class="band tc" id="services" aria-labelledby="svc-title"><div class="wrap tc-sep">
+  <h2 id="svc-title">What TourCraft 3D makes for you</h2>
+  <div class="svc">
+    <div><h3>3D floor plans</h3><p>Renters understand the layout in seconds, so fewer leads drop off before asking for a tour.</p></div>
+    <div><h3>Walk-through tours</h3><p>Out-of-town renters can see every room and apply without visiting first.</p></div>
+    <div><h3>Photos</h3><p>Bright, true-to-life photos win more clicks on listing sites than phone snapshots.</p></div>
+    <div><h3>Website updates</h3><p>Plans, prices and availability stay current, so nobody calls about a unit that's gone.</p></div>
+  </div>
+</div></section>
+
+<section class="band tc" id="pricing" aria-labelledby="price-title"><div class="wrap tc-sep">
+  <h2 id="price-title">Simple pricing</h2>
+  <div class="prices">
+    <article><h3>3D floor plan</h3><div class="from">Starting at</div><div class="amt">$149 <small>per layout</small></div><p>An interactive 3D model of one floor plan type, ready for your website, plus high-resolution images for listing sites.</p></article>
+    <article><h3>Walk-through tour</h3><div class="from">Starting at</div><div class="amt">$249 <small>per unit</small></div><p>A room-by-room tour of a real unit that renters can open from any phone or laptop.</p></article>
+    <article class="best"><span class="badge">Best value</span><h3>Monthly bundle</h3><div class="from">Starting at</div><div class="amt">$599 <small>per month</small></div><p>Up to four new floor plans or tours a month, photo editing, and updates to your website's plans and prices.</p></article>
+  </div>
+</div></section>
+
+<section class="band tc" id="about" aria-labelledby="about-title"><div class="wrap tc-sep about">
+  <div>
+    <h2 id="about-title">Local, and quick</h2>
+    <p>TourCraft 3D is a small local studio. Send the floor plans you already have, whether a PDF, a scan or a phone photo, and we turn them into 3D models matched to the dimensions on the plan. No site visit is needed for floor plans.</p>
+  </div>
+  <div class="facts">
+    <div><b>3 days</b><span>to deliver your first 3D floor plan</span></div>
+    <div><b>Free</b><span>sample of one of your plans</span></div>
+    <div><b>30 days</b><span>of free changes after delivery</span></div>
+  </div>
+</div></section>
+
+<section class="band tc" id="tc-contact" aria-labelledby="tcc-title"><div class="wrap tc-sep contact">
+  <div>
+    <h2 id="tcc-title">Get a free sample of your floor plan</h2>
+    <p>Send one of your floor plans and get it back as a 3D model, free. No commitment.</p>
+    <div class="walk" id="tcInfo"></div>
+  </div>
+  <form id="tcForm" novalidate>
+    <label>Your name<input id="tcName" name="name" autocomplete="name" required></label>
+    <label>Property or company<input id="tcCo" name="company" autocomplete="organization"></label>
+    <label>Email<input id="tcEmail" name="email" type="email" autocomplete="email" required></label>
+    <label>Phone<input id="tcPhone" name="phone" type="tel" autocomplete="tel"></label>
+    <label>How many floor plans?<select id="tcCount" name="count"><option>1 to 3</option><option>4 to 10</option><option>11 or more</option></select></label>
+    <label>Your floor plan (PDF or image)<input id="tcFile" name="plan" type="file" accept=".pdf,image/*"></label>
+    <label class="full">Anything else?<textarea id="tcMsg" name="msg" placeholder="Website link, deadline, number of units…"></textarea></label>
+    <div class="full" style="grid-column:1/-1"><button class="btn" type="submit">Send me my free sample</button></div>
+    <p class="sent" id="tcSent" hidden></p>
+  </form>
+</div></section>
 </main>
 
 <footer class="band" style="padding-block:24px"><div class="wrap">
-  <span>Halden Yards · 410 Marlow Street (sample address)</span>
-  <span>Sample site for illustration. Not a real property.</span>
+  <span>Sample site by TourCraft 3D · <a href="#tc-contact">Get a free sample</a></span>
+  <span>Halden Yards is a fictional building, made up for this demo.</span>
 </div></footer>
 
 <script>
@@ -259,6 +367,43 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px 24px;flex-wrap:
     if (!name || !/^\S+@\S+\.\S+$/.test(email)) { s.textContent = 'Please add your name and a valid email address.'; return; }
     const plan = $('fPlan').selectedOptions[0].textContent;
     s.textContent = `Thanks, ${name}. This is a sample page, so your request for ${plan} was not sent anywhere.`;
+  });
+}
+</script>
+
+<script>
+{
+  // ===== TourCraft 3D contact details: fill these in =====
+  const TOURCRAFT = {
+    name: '',          // your name, e.g. 'Alex Kim'
+    email: '',         // e.g. 'hello@tourcraft3d.com'
+    phone: '',         // optional
+    area: '',          // optional, e.g. 'Serving the Portland area'
+  };
+  const $ = s => document.getElementById(s);
+  const esc = v => String(v).replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
+  const rows = [['Studio', 'TourCraft 3D'], TOURCRAFT.name && ['Contact', TOURCRAFT.name],
+    ['Email', TOURCRAFT.email ? `<a href="mailto:${esc(TOURCRAFT.email)}">${esc(TOURCRAFT.email)}</a>` : 'Coming soon'],
+    TOURCRAFT.phone && ['Phone', esc(TOURCRAFT.phone)], TOURCRAFT.area && ['Area', esc(TOURCRAFT.area)]].filter(Boolean);
+  $('tcInfo').innerHTML = rows.map(([k, v]) => `<div><span>${k}</span><b>${k === 'Contact' || k === 'Studio' ? esc(v) : v}</b></div>`).join('');
+
+  $('tryCedar').addEventListener('click', e => {
+    e.preventDefault();
+    document.getElementById('tab-2-bed').click();
+    document.getElementById('plans').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  });
+
+  $('tcForm').addEventListener('submit', e => {
+    e.preventDefault();
+    const out = $('tcSent'), name = $('tcName').value.trim(), email = $('tcEmail').value.trim();
+    out.hidden = false;
+    if (!name || !/^\S+@\S+\.\S+$/.test(email)) { out.textContent = 'Please add your name and a valid email address.'; return; }
+    const file = $('tcFile').files[0];
+    if (!TOURCRAFT.email) { out.textContent = `Thanks, ${name}. Online requests open soon. Please check back shortly.`; return; }
+    const body = [`Name: ${name}`, `Property or company: ${$('tcCo').value.trim()}`, `Email: ${email}`, `Phone: ${$('tcPhone').value.trim()}`,
+      `Floor plans: ${$('tcCount').value}`, file ? `Floor plan file: ${file.name} (attached)` : 'Floor plan file: (not attached)', '', $('tcMsg').value.trim()].join('\n');
+    location.href = `mailto:${TOURCRAFT.email}?subject=${encodeURIComponent('Free 3D floor plan sample request')}&body=${encodeURIComponent(body)}`;
+    out.textContent = `Your email app should open with the request filled in.${file ? ` Please attach ${file.name} before sending.` : ''} If it doesn't, email ${TOURCRAFT.email}.`;
   });
 }
 </script>

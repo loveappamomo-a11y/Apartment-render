@@ -253,12 +253,6 @@ section{position:relative}
 .brand b em{font-style:normal;color:var(--tc)}
 .brand span{font-size:12px;line-height:16px;color:var(--tcink2);font-weight:500}
 .tc-intro h2{max-width:680px}
-.who{display:inline-flex;align-items:center;gap:12px;margin:-16px 0 32px;padding:4px 12px 4px 4px;border-radius:999px;background:var(--tc2);border:1px solid var(--tcline);font-size:14px;line-height:20px;color:var(--tcink)}
-.who[hidden]{display:none}
-.who .avs{display:flex}
-.who .avs .av+.av{margin-left:-8px;box-shadow:0 0 0 2px var(--tc2)}
-.who .av{width:32px;height:32px;border-radius:999px;background:var(--tc3);display:grid;place-items:center;font-weight:600;color:var(--tc)}
-.who a{color:#fff;text-underline-offset:3px}
 .tourframe{position:relative;aspect-ratio:16/9;border-radius:24px;overflow:hidden;background:var(--tc2);border:1px solid var(--tcline)}
 .tourframe iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 @media (max-width:600px){.tourframe{aspect-ratio:3/4}}
@@ -613,7 +607,6 @@ footer .fine a{color:#fff}
 <div class="tc-zone" id="tourcraft">
   <section class="tc-intro" aria-labelledby="tcTitle"><div class="wrap">
     <div class="brand reveal"><svg class="logo-mark" width="48" height="48" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#e8643c"/><path d="M20 7.5 31 13.6 20 19.7 9 13.6z" fill="#ffffff"/><path d="M9 13.6 20 19.7V32.5L9 26.4z" fill="#ffd6c4"/><path d="M31 13.6 20 19.7V32.5L31 26.4z" fill="#181818"/></svg><div><b>TourCraft <em>Studios</em></b><span>The studio that built this page</span></div></div>
-    <p class="who reveal" id="tcWho" hidden></p>
     <h2 class="heading-2 grad reveal" id="tcTitle">Turn flat floor plans<br>into homes renters can explore</h2>
     <p class="lede reveal">Everything above is a sample. TourCraft Studios builds interactive 3D floor plans, tours, photos and website updates for apartment communities, from the plans you already have.</p>
     <div class="ctas reveal"><a class="btn btn-primary" href="#tc-contact">Get started</a><a class="btn btn-quiet" href="#tc-pricing">See pricing</a></div>
@@ -735,7 +728,7 @@ footer .fine a{color:#fff}
 <script>
 {
   // ===== TourCraft Studios contact details: fill these in =====
-  // people and area show as "Run by NAME and NAME, local to the AREA area"; each person's phone is listed by the form.
+  // each person's name and phone, plus the area, are listed next to the order form.
   // tour: paste a Matterport share link (https://my.matterport.com/show/?m=...) to show the walkthrough tour section.
   const TOURCRAFT = {
     people: [{ name: 'Brandon Lee', phone: '(608) 225-6286' }, { name: 'Ethan Yang', phone: '(608) 209-0064' }],
@@ -875,15 +868,9 @@ footer .fine a{color:#fff}
     const s = $('sent'); s.hidden = false;
     s.textContent = `Thanks, ${$('fName').value.trim()}. This is a sample page, so your request for ${$('fPlan').selectedOptions[0].textContent} was not sent.`;
   });
-  // who we are
+  // contact list
   const team = TOURCRAFT.people.filter(p => p.name);
   const telLink = ph => `<a href="tel:${esc(ph.replace(/[^\d+]/g, ''))}">${esc(ph)}</a>`;
-  if (team.length) {
-    const who = $('tcWho');
-    const names = team.map(p => esc(p.name)).join(' and ');
-    who.innerHTML = `<span class="avs" aria-hidden="true">${team.map(p => `<span class="av">${esc(p.name.trim()[0].toUpperCase())}</span>`).join('')}</span><span>Run by ${names}${TOURCRAFT.area ? `, local to the ${esc(TOURCRAFT.area)} area` : ''}</span>`;
-    who.hidden = false;
-  }
   // walkthrough tour embed
   if (/^https:\/\/(my\.)?matterport\.com\/show\/\?m=[\w-]+/.test(TOURCRAFT.tour)) {
     const f = document.createElement('iframe');

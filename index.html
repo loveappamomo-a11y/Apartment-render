@@ -232,7 +232,10 @@ section{position:relative}
 .tile .ico{width:40px;height:40px;border-radius:8px;background:var(--tc3);display:grid;place-items:center;color:var(--tc);margin-bottom:16px}
 .tile p{color:var(--tcink2)}
 .prices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:stretch}
-.pc{border-radius:24px;background:var(--tc2);border:1px solid var(--tcline);padding:24px;display:grid;grid-template-rows:auto 80px 1fr auto;gap:16px}
+.pc{border-radius:24px;background:var(--tc2);border:1px solid var(--tcline);padding:24px;display:grid;grid-template-rows:auto 80px auto 1fr auto;gap:16px}
+.buy{display:grid;gap:8px}
+.buy .btn{width:100%}
+.buy-note{margin:0;font-size:12px;line-height:16px;color:var(--tcink2)}
 .pc .top{display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:24px}
 .pc .badge{padding:4px 8px;border-radius:4px;background:var(--tc);color:var(--tc-ink);font-size:12px;line-height:16px;font-weight:600}
 .pc .amt small{display:block;font-size:12px;line-height:16px;font-weight:500;color:var(--tcink2)}
@@ -247,7 +250,7 @@ section{position:relative}
 .points{list-style:none;margin:32px 0 0;padding:0;display:grid;gap:16px}
 .points li{display:flex;align-items:center;gap:16px;font-size:16px;line-height:24px;color:var(--tcink)}
 .points .ico{flex:none;width:40px;height:40px;border-radius:8px;background:var(--tc3);border:1px solid var(--tcline);display:grid;place-items:center;color:var(--tc)}
-.agent-card{grid-template-rows:auto 80px auto auto auto}
+.agent-card{grid-template-rows:auto 80px auto auto auto auto}
 .faq{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:64px}
 .faq dl{margin:0;display:grid}
 .faq dl div{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:24px;padding:24px 0;border-top:1px solid var(--tcline)}
@@ -346,7 +349,7 @@ footer .fine a{color:#fff}
   .hero .ctas{display:grid;grid-template-columns:minmax(0,1fr)}
   .btn{width:100%}
   .nav .btn,.vtools button,.selbar button{width:auto}
-  .pc{grid-template-rows:auto auto 1fr auto}
+  .pc{grid-template-rows:auto auto auto 1fr auto}
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
@@ -463,21 +466,24 @@ footer .fine a{color:#fff}
       <article class="pc">
         <div class="top"><h3 class="heading-6">3D floor plan</h3></div>
         <div class="amt"><small>Starting at</small><b class="num">$149</b><span>per layout</span></div>
+        <div class="buy"><a class="btn btn-primary" href="https://buy.stripe.com/aFa6oG3G94ln0Cs4oL4Ja00" target="_blank" rel="noopener" aria-label="Buy 3D floor plan now (opens Stripe checkout in a new tab)">Buy now</a><p class="buy-note">One-time payment. Secure checkout by Stripe. We&rsquo;ll email you within 1 business day to schedule.</p></div>
         <ul><li><i class="ph ph-check" aria-hidden="true"></i>Interactive 3D model of one floor plan type</li><li><i class="ph ph-check" aria-hidden="true"></i>Fully furnished, like this page</li><li><i class="ph ph-check" aria-hidden="true"></i>High resolution images for listing sites</li></ul>
         <a class="btn btn-quiet" href="#tc-contact">Choose this</a>
       </article>
       <article class="pc">
         <div class="top"><h3 class="heading-6">Walkthrough tour</h3></div>
         <div class="amt"><small>Starting at</small><b class="num">$249</b><span>per unit</span></div>
+        <div class="buy"><a class="btn btn-primary" href="https://buy.stripe.com/6oUcN40tXdVX98Y9J54Ja01" target="_blank" rel="noopener" aria-label="Buy walkthrough tour now (opens Stripe checkout in a new tab)">Buy now</a><p class="buy-note">One-time payment. Secure checkout by Stripe. We&rsquo;ll email you within 1 business day to schedule.</p></div>
         <ul><li><i class="ph ph-check" aria-hidden="true"></i>Room by room tour of a real unit</li><li><i class="ph ph-check" aria-hidden="true"></i>Opens on any phone or laptop</li><li><i class="ph ph-check" aria-hidden="true"></i>Shot on site at a time that suits you</li></ul>
         <a class="btn btn-quiet" href="#tc-contact">Choose this</a>
       </article>
       <article class="pc best">
         <div class="top"><h3 class="heading-6">Full package</h3><span class="badge">Best value</span></div>
         <div class="amt"><small>One time payment</small><b class="num">$600</b><span>for up to 2 plans</span></div>
+        <div class="buy"><a class="btn btn-primary" href="https://buy.stripe.com/4gM14mccFaJLbh6f3p4Ja02" target="_blank" rel="noopener" aria-label="Buy full package now (opens Stripe checkout in a new tab)">Buy now</a><p class="buy-note">One-time payment. Secure checkout by Stripe. We&rsquo;ll email you within 1 business day to schedule.</p></div>
         <ul><li><i class="ph ph-check" aria-hidden="true"></i>Up to 2 furnished 3D floor plans</li><li><i class="ph ph-check" aria-hidden="true"></i>1 walkthrough tour</li><li><i class="ph ph-check" aria-hidden="true"></i>Photos</li><li><i class="ph ph-check" aria-hidden="true"></i>Added to your website for you</li></ul>
         <p class="pc-note">More layouts? Extra floor plans start at $149 each.</p>
-        <a class="btn btn-primary" href="#tc-contact">Get the full package</a>
+        <a class="btn btn-quiet" href="#tc-contact">Get the full package</a>
       </article>
     </div>
   </div></section>
@@ -495,9 +501,10 @@ footer .fine a{color:#fff}
     <article class="pc best agent-card reveal">
       <div class="top"><h3 class="heading-6">Listing package</h3><span class="badge">For agents</span></div>
       <div class="amt"><small>Per listing</small><b class="num">$199</b><span>per home</span></div>
+      <div class="buy"><a class="btn btn-primary" href="https://buy.stripe.com/dRm9ASfoR19b2KAaN94Ja03" target="_blank" rel="noopener" aria-label="Buy agent listing package now (opens Stripe checkout in a new tab)">Buy now</a><p class="buy-note">One-time payment. Secure checkout by Stripe. We&rsquo;ll email you within 1 business day to schedule.</p></div>
       <ul><li><i class="ph ph-check" aria-hidden="true"></i>Walkthrough tour</li><li><i class="ph ph-check" aria-hidden="true"></i>3D floor plan</li></ul>
       <p class="pc-note">Listing 5 or more homes? Ask about agent pricing.</p>
-      <a class="btn btn-primary" href="#tc-contact" data-who="agent" data-what="Listing package">Book a listing shoot</a>
+      <a class="btn btn-quiet" href="#tc-contact" data-who="agent" data-what="Listing package">Book a listing shoot</a>
     </article>
   </div></section>
 

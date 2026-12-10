@@ -499,7 +499,10 @@ function aim(e) {
   ndc.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
   ray.setFromCamera(ndc, camera);
 }
+// Furniture is locked in place: set to true to let visitors drag and rotate it again.
+const FURNITURE_MOVABLE = false;
 function pick() {
+  if (!FURNITURE_MOVABLE) return null;
   for (const h of ray.intersectObject(model, true)) {
     const o = h.object;
     if (o.isSprite || o.isLine || o.material === M.glass) continue;
@@ -557,7 +560,7 @@ viewer.addEventListener('pointerup', endDrag, true);
 viewer.addEventListener('pointercancel', endDrag, true);
 document.getElementById('rotBtn').addEventListener('click', () => rotateSel(1));
 document.getElementById('doneBtn').addEventListener('click', () => select(null));
-document.getElementById('resetFurn').addEventListener('click', () => { const v = { p: camera.position.clone(), t: controls.target.clone(), z: camera.zoom }; build(window.currentPlan().id); camera.position.copy(v.p); controls.target.copy(v.t); camera.zoom = v.z; camera.updateProjectionMatrix(); controls.update(); });
+document.getElementById('resetFurn')?.addEventListener('click', () => { const v = { p: camera.position.clone(), t: controls.target.clone(), z: camera.zoom }; build(window.currentPlan().id); camera.position.copy(v.p); controls.target.copy(v.t); camera.zoom = v.z; camera.updateProjectionMatrix(); controls.update(); });
 addEventListener('keydown', e => {
   if (!sel || /INPUT|SELECT|TEXTAREA/.test(document.activeElement?.tagName || '')) return;
   const step = e.shiftKey ? 2 : 0.5, k = e.key;

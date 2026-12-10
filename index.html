@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <title>Halden Yards · 3D floor plans by TourCraft 3D</title>
-<meta name="description" content="A sample apartment website by TourCraft 3D. Explore one, two and three bedroom homes in 3D, move the furniture, and see what TourCraft 3D builds for apartment communities.">
+<meta name="description" content="A sample apartment website by TourCraft 3D. Explore one, two and three bedroom homes in 3D and see what TourCraft 3D builds for apartment communities.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta property="og:title" content="Halden Yards · 3D floor plans by TourCraft 3D">
-<meta property="og:description" content="Explore every floor plan in 3D, move the furniture, then book a tour. A sample site by TourCraft 3D.">
+<meta property="og:description" content="Explore every floor plan in 3D, then book a tour. A sample site by TourCraft 3D.">
 <meta property="og:image" content="https://apartment-render.onrender.com/assets/after-3d.jpg">
 <meta property="og:url" content="https://apartment-render.onrender.com/">
 <meta property="og:type" content="website">
@@ -310,9 +310,22 @@ footer nav a:hover{color:#fff}
 footer .fine{grid-column:1/-1;display:flex;justify-content:space-between;gap:12px 24px;flex-wrap:wrap;padding-top:24px;border-top:1px solid var(--tcline);font-size:12px;line-height:16px;color:var(--tcink2)}
 footer .fine a{color:#fff}
 
-/* reveal */
+/* scroll reveal: blocks rise in; grids rise in one item at a time (80ms apart) */
 .js .reveal{opacity:0;transform:translateY(32px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
 .js .reveal.in{opacity:1;transform:none}
+@keyframes rise{from{opacity:0;transform:translateY(32px)}}
+@keyframes riseImg{from{opacity:0;transform:translateY(48px) scale(.96)}}
+@keyframes artIn{from{opacity:0;transform:translateY(40px) scale(.94)}}
+@keyframes chipIn{from{opacity:0;transform:translateY(16px)}}
+.js .stagger:not(.in)>*{opacity:0}
+.js .stagger.in>*{animation:rise .7s var(--ease) backwards;animation-delay:calc(var(--d,0) * 80ms)}
+.js .stagger.in>figure,.js .stagger.in>.tile.big{animation-name:riseImg;animation-duration:.8s}
+.js .ba.stagger.in>.before{animation-name:riseImg}
+.js .intro>*{animation:rise .8s var(--ease) backwards;animation-delay:calc(var(--d,0) * 90ms + 100ms)}
+.js .intro-art{animation:artIn 1s var(--ease) .25s backwards}
+.js .intro-art .chip{animation:chipIn .6s var(--ease) backwards}
+.js .intro-art .c1{animation-delay:.9s}
+.js .intro-art .c2{animation-delay:1.05s}
 
 @media (max-width:1024px){
   .hero .wrap{grid-template-columns:minmax(0,1fr)}
@@ -415,10 +428,10 @@ footer .fine a{color:#fff}
 <main id="main">
 <!-- ===================== Sample apartment site ===================== -->
 <section class="hero" aria-labelledby="heroTitle"><div class="wrap">
-  <div>
+  <div class="intro">
     <span class="flag"><span class="dot"></span>Now leasing in the Marlow district</span>
     <h1 class="heading-1 grad" id="heroTitle">Bright homes,<br>a block from the river</h1>
-    <p class="lede">One, two and three bedroom apartments at Halden Yards. Walk through every floor plan in 3D, move the furniture where you would put yours, then book a tour.</p>
+    <p class="lede">One, two and three bedroom apartments at Halden Yards. Walk through every floor plan in 3D, fully furnished and drawn to scale, then book a tour.</p>
     <div class="ctas">
       <a class="btn btn-accent" href="#plans">Explore floor plans <i class="ph ph-arrow-down" aria-hidden="true"></i></a>
       <a class="link" href="#contact">Book a tour</a>
@@ -429,9 +442,9 @@ footer .fine a{color:#fff}
       <div><b class="num">6 min</b><span>Walk to light rail</span></div>
     </div>
   </div>
-  <div class="hero-art">
+  <div class="hero-art intro-art">
     <img src="assets/hero-3d.webp" width="898" height="725" alt="3D cutaway of The Linden, a three bedroom apartment, with furniture in every room" fetchpriority="high">
-    <div class="chip c1"><i class="ph ph-hand-grabbing" aria-hidden="true"></i><span>Drag the furniture<small>Every plan is interactive</small></span></div>
+    <div class="chip c1"><i class="ph ph-cursor-click" aria-hidden="true"></i><span>Spin and zoom<small>Every plan is interactive</small></span></div>
     <div class="chip c2"><i class="ph ph-ruler" aria-hidden="true"></i><span>Drawn to scale<small>From the real dimensions</small></span></div>
   </div>
 </div></section>
@@ -440,7 +453,7 @@ footer .fine a{color:#fff}
   <div class="sec-head reveal">
     <div>
       <h2 class="heading-3" id="plansTitle">Explore every plan in 3D</h2>
-      <p class="body-3 muted">Drag any piece of furniture to try your own layout. Drag anywhere else to look around, and scroll to zoom.</p>
+      <p class="body-3 muted">Drag to look around and scroll to zoom. Every room is furnished so you can picture yourself living there.</p>
     </div>
     <div class="seg" role="tablist" aria-label="Floor plans" id="tabs"><span class="ind" id="ind"></span></div>
   </div>
@@ -450,10 +463,9 @@ footer .fine a{color:#fff}
       <div class="vtag"><b id="vName">The Birch</b><span id="vSub"></span></div>
       <div class="vtools">
         <button id="reset" type="button" title="Reset view"><i class="ph ph-arrows-counter-clockwise" aria-hidden="true"></i><span class="lbl">Reset view</span></button>
-        <button id="resetFurn" type="button" title="Reset furniture"><i class="ph ph-couch" aria-hidden="true"></i><span class="lbl">Reset furniture</span></button>
         <button id="dl" type="button" title="Download PNG"><i class="ph ph-download-simple" aria-hidden="true"></i><span class="lbl">Download PNG</span></button>
       </div>
-      <div class="vhint"><i class="ph ph-hand-grabbing" aria-hidden="true"></i>Drag furniture to move it</div>
+      <div class="vhint"><i class="ph ph-arrows-out-cardinal" aria-hidden="true"></i>Drag to look around</div>
       <div class="selbar" role="group" aria-label="Selected furniture"><b id="selName">Sofa</b><button id="rotBtn" type="button" title="Rotate (R)"><i class="ph ph-arrow-clockwise" aria-hidden="true"></i>Rotate</button><button id="doneBtn" type="button" title="Done (Esc)">Done</button></div>
       <div class="toast" id="toast" role="status" aria-live="polite"></div>
     </div>
@@ -482,7 +494,7 @@ footer .fine a{color:#fff}
     </div>
     <div class="galnav"><button type="button" id="galPrev" aria-label="Previous room"><i class="ph ph-arrow-left" aria-hidden="true"></i></button><button type="button" id="galNext" aria-label="Next room"><i class="ph ph-arrow-right" aria-hidden="true"></i></button></div>
   </div>
-  <div class="gal reveal" id="gal" tabindex="0" aria-label="Room gallery">
+  <div class="gal stagger" id="gal" tabindex="0" aria-label="Room gallery">
     <figure><div class="img"><img src="assets/room-kitchen.webp" width="1200" height="900" alt="Kitchen with an island and three stools, open to the dining table" loading="lazy"></div><figcaption><span class="title-3">Kitchen and dining</span><br><span class="body-6 muted">Island seating for three · The Cedar</span></figcaption></figure>
     <figure><div class="img"><img src="assets/room-living.webp" width="1200" height="900" alt="Living room with a blue sofa, wood coffee table and TV console" loading="lazy"></div><figcaption><span class="title-3">Living room</span><br><span class="body-6 muted">19' × 14' with a balcony door · The Cedar</span></figcaption></figure>
     <figure><div class="img"><img src="assets/room-primary.webp" width="1200" height="900" alt="Primary bedroom with a king bed, walk in closet and private bath" loading="lazy"></div><figcaption><span class="title-3">Primary suite</span><br><span class="body-6 muted">Walk in closet and shower · The Cedar</span></figcaption></figure>
@@ -497,9 +509,9 @@ footer .fine a{color:#fff}
       <p class="body-3 muted">Every home has an in unit washer and dryer, 9 foot ceilings and wide plank floors. Rents are for a 12 month lease.</p>
     </div>
   </div>
-  <table class="tbl reveal">
+  <table class="tbl">
     <thead><tr><th>Plan</th><th>Layout</th><th class="r">Size</th><th class="r">Rent from</th><th>Available</th><th><span class="sr" style="position:absolute;left:-9999px">Action</span></th></tr></thead>
-    <tbody id="cmp"></tbody>
+    <tbody id="cmp" class="stagger"></tbody>
   </table>
 </div></section>
 
@@ -508,7 +520,7 @@ footer .fine a{color:#fff}
     <h2 class="heading-3" id="amenTitle">Shared spaces that earn their keep</h2>
     <p class="body-3 muted" style="margin-top:16px">Six floors, one roof deck and a lobby that works as an office. Everything is included in the rent.</p>
   </div>
-  <div class="alist reveal">
+  <div class="alist stagger">
     <div><span class="ico"><i class="ph ph-sun-horizon" aria-hidden="true"></i></span><h3 class="title-3">Roof terrace</h3><p>Gas grills, shaded tables and a view of the river from the sixth floor.</p></div>
     <div><span class="ico"><i class="ph ph-barbell" aria-hidden="true"></i></span><h3 class="title-3">Fitness studio</h3><p>Open around the clock, with free weights, rowers and a stretching room.</p></div>
     <div><span class="ico"><i class="ph ph-laptop" aria-hidden="true"></i></span><h3 class="title-3">Work lounge</h3><p>Bookable phone booths, a printer and fast Wi-Fi through the building.</p></div>
@@ -525,7 +537,7 @@ footer .fine a{color:#fff}
       <p class="body-3 muted">One block from the riverside park, between the market hall and the light rail line. Walking times are sample figures.</p>
     </div>
   </div>
-  <div class="route reveal">
+  <div class="route stagger">
     <div><b class="num">0 min</b><span>Halden Yards</span></div>
     <div><b class="num">2 min</b><span>Coffee and bakery</span></div>
     <div><b class="num">3 min</b><span>Riverside park</span></div>
@@ -564,7 +576,7 @@ footer .fine a{color:#fff}
     <h2 class="heading-2 grad reveal" id="tcTitle">Turn flat floor plans<br>into homes renters can explore</h2>
     <p class="lede reveal">Everything above is a sample. TourCraft 3D builds interactive 3D floor plans, tours, photos and website updates for apartment communities, from the plans you already have.</p>
     <div class="ctas reveal"><a class="btn btn-primary" href="#tc-contact">Get a quote</a><a class="btn btn-quiet" href="#tc-pricing">See pricing</a></div>
-    <div class="ba reveal">
+    <div class="ba stagger">
       <figure class="before"><img src="assets/before-2d.svg" width="960" height="720" alt="Flat black and white 2D floor plan of a two bedroom, two bath unit" loading="lazy"><figcaption>Before: the usual 2D plan</figcaption></figure>
       <span class="arrow" aria-hidden="true"><i class="ph ph-arrow-right"></i></span>
       <figure class="after"><img src="assets/after-3d.jpg" width="1440" height="1080" alt="The same unit rebuilt as a 3D model with furniture in every room" loading="lazy"><figcaption>After: TourCraft 3D</figcaption></figure>
@@ -578,7 +590,7 @@ footer .fine a{color:#fff}
 
   <section class="sec" id="how" aria-labelledby="howTitle"><div class="wrap">
     <div class="sec-head reveal"><div><h2 class="heading-3" id="howTitle">How it works</h2><p class="body-3 muted">No site visit needed for floor plans. Most of the work happens on our side.</p></div></div>
-    <div class="steps reveal">
+    <div class="steps stagger">
       <div><span class="ico"><i class="ph ph-upload-simple" aria-hidden="true"></i></span><h3 class="heading-6">Send your plans</h3><p class="body-3">A PDF, a scan or a clear phone photo. Readable dimensions are all we need.</p></div>
       <div><span class="ico"><i class="ph ph-cube" aria-hidden="true"></i></span><h3 class="heading-6">We build them in 3D</h3><p class="body-3">Every wall, door and window placed to scale, then furnished so rooms read at a glance.</p></div>
       <div><span class="ico"><i class="ph ph-browser" aria-hidden="true"></i></span><h3 class="heading-6">Publish on your site</h3><p class="body-3">You get a link and a short embed code. We can add it to your website for you.</p></div>
@@ -587,7 +599,7 @@ footer .fine a{color:#fff}
 
   <section class="sec" id="services" aria-labelledby="svcTitle"><div class="wrap">
     <div class="sec-head reveal"><div><h2 class="heading-3" id="svcTitle">What TourCraft 3D makes for you</h2><p class="body-3 muted">Four ways to help renters say yes before they visit.</p></div></div>
-    <div class="bento reveal">
+    <div class="bento stagger">
       <article class="tile big">
         <span class="ico"><i class="ph ph-cube" aria-hidden="true"></i></span>
         <h3 class="heading-6">3D floor plans</h3>
@@ -602,11 +614,11 @@ footer .fine a{color:#fff}
 
   <section class="sec" id="tc-pricing" aria-labelledby="priceTitle"><div class="wrap">
     <div class="sec-head reveal"><div><h2 class="heading-3" id="priceTitle">Simple pricing</h2><p class="body-3 muted">Pay once. No subscriptions.</p></div></div>
-    <div class="prices reveal">
+    <div class="prices stagger">
       <article class="pc">
         <div class="top"><h3 class="heading-6">3D floor plan</h3></div>
         <div class="amt"><small>Starting at</small><b class="num">$149</b><span>per layout</span></div>
-        <ul><li><i class="ph ph-check" aria-hidden="true"></i>Interactive 3D model of one floor plan type</li><li><i class="ph ph-check" aria-hidden="true"></i>Movable furniture, like this page</li><li><i class="ph ph-check" aria-hidden="true"></i>High resolution images for listing sites</li></ul>
+        <ul><li><i class="ph ph-check" aria-hidden="true"></i>Interactive 3D model of one floor plan type</li><li><i class="ph ph-check" aria-hidden="true"></i>Fully furnished, like this page</li><li><i class="ph ph-check" aria-hidden="true"></i>High resolution images for listing sites</li></ul>
         <a class="btn btn-quiet" href="#tc-contact">Get a quote</a>
       </article>
       <article class="pc">
@@ -618,7 +630,7 @@ footer .fine a{color:#fff}
       <article class="pc best">
         <div class="top"><h3 class="heading-6">Full package</h3><span class="badge">Best value</span></div>
         <div class="amt"><small>One time payment</small><b class="num">$600</b><span>everything included</span></div>
-        <ul><li><i class="ph ph-check" aria-hidden="true"></i>3D floor plans with movable furniture</li><li><i class="ph ph-check" aria-hidden="true"></i>A walkthrough tour and photos</li><li><i class="ph ph-check" aria-hidden="true"></i>Added to your website for you</li></ul>
+        <ul><li><i class="ph ph-check" aria-hidden="true"></i>Furnished 3D floor plans</li><li><i class="ph ph-check" aria-hidden="true"></i>A walkthrough tour and photos</li><li><i class="ph ph-check" aria-hidden="true"></i>Added to your website for you</li></ul>
         <a class="btn btn-primary" href="#tc-contact">Get the full package</a>
       </article>
     </div>
@@ -626,12 +638,12 @@ footer .fine a{color:#fff}
 
   <section class="sec" id="faq" aria-labelledby="faqTitle"><div class="wrap faq">
     <div class="reveal"><h2 class="heading-3" id="faqTitle">Questions property managers ask</h2><p class="body-3 muted" style="margin-top:16px">Something else on your mind? Ask in the quote form below.</p></div>
-    <dl class="reveal">
+    <dl class="stagger">
       <div><dt>What do you need from me?</dt><dd>The floor plans you already have. A PDF, a scan or a clear phone photo works, as long as the room dimensions are readable.</dd></div>
       <div><dt>Do you need to visit the property?</dt><dd>Not for 3D floor plans. Walkthrough tours and photos are shot on site at a time that suits your leasing team.</dd></div>
       <div><dt>How long does it take?</dt><dd>Your first 3D floor plan is ready in about 3 business days. Larger batches get a date when you order.</dd></div>
       <div><dt>Will it work on my current website?</dt><dd>Yes. Each plan comes as a link and a short embed code, and we can add it to your site for you.</dd></div>
-      <div><dt>Can renters move the furniture?</dt><dd>Yes, exactly like the plans on this page. They can also rotate, zoom and save an image.</dd></div>
+      <div><dt>What can renters do with a plan?</dt><dd>Exactly what you can on this page: spin it, zoom in on any room and save an image.</dd></div>
       <div><dt>What if a floor plan changes?</dt><dd>Changes you ask for within 30 days of delivery are included.</dd></div>
     </dl>
   </div></section>
@@ -744,8 +756,9 @@ footer .fine a{color:#fff}
   ['plans', 'rooms', 'rents', 'amenities', 'neighborhood', 'contact', 'tourcraft'].forEach(id => navIO.observe($(id)));
 
   // ----- reveals -----
+  document.querySelectorAll('.stagger, .intro').forEach(g => [...g.children].forEach((c, i) => c.style.setProperty('--d', i)));
   const revIO = new IntersectionObserver(es => { for (const en of es) if (en.isIntersecting) { en.target.classList.add('in'); revIO.unobserve(en.target); } }, { rootMargin: '0px 0px -10% 0px' });
-  document.querySelectorAll('.reveal').forEach(el => revIO.observe(el));
+  document.querySelectorAll('.reveal, .stagger').forEach(el => revIO.observe(el));
 
   // ----- tagline: words light up one at a time as they cross the middle of the screen -----
   const tg = $('tagline'), hl = (tg.dataset.hl || '').split(',');

@@ -209,6 +209,9 @@ section{position:relative}
 .tc-zone .btn-primary:hover{background:#f07750}
 .tc-zone .btn-quiet{color:var(--tcink);border-color:var(--tcline)}
 .tc-zone .btn-quiet:hover{border-color:var(--tcink)}
+.call-line{margin-top:16px}
+.call-box{display:flex;flex-direction:column;align-items:flex-start;gap:12px;margin-top:24px;padding:16px;border:1px solid var(--tcline);border-radius:12px;background:var(--tc2)}
+.call-box b{color:var(--tcink);font-weight:600}
 .tc-zone :focus-visible{outline-color:color-mix(in srgb,var(--tc) 70%,transparent)}
 .brand{display:flex;align-items:center;gap:12px;margin-bottom:32px}
 .brand .logo-mark{flex:none;display:block;border-radius:10px;box-shadow:0 0 0 1px rgba(255,255,255,.08),0 12px 32px -8px rgba(232,100,60,.55)}
@@ -386,6 +389,7 @@ footer .fine a{color:#fff}
         <a class="btn btn-primary" href="#pricing">See pricing</a>
         <a class="btn btn-quiet" href="#tc-contact">Get a quote</a>
       </div>
+      <p class="body-3 muted call-line">Or <a class="link" href="https://calendly.com/pocketstaffs/tourcraft-studios-free-call" target="_blank" rel="noopener" style="color:#fff">book a free 15 minute call</a></p>
     </div>
     <div class="hero-ba intro-art">
       <figure class="after"><img src="assets/after-3d.jpg" width="1440" height="1080" alt="A two bedroom unit rebuilt as a furnished 3D model with labeled rooms" fetchpriority="high"><figcaption>After: TourCraft Studios</figcaption></figure>
@@ -538,6 +542,7 @@ footer .fine a{color:#fff}
     <div class="reveal">
       <h2 class="heading-3" id="startTitle">Get a quote</h2>
       <p class="body-3 muted" style="margin-top:16px">Pick a service and tell us about your property. We reply with a quote, a delivery date and next steps.</p>
+      <div class="call-box"><p class="body-3"><b>Rather talk it through?</b> Pick a time for a free 15 minute call and we'll ring you.</p><a class="btn btn-quiet" href="https://calendly.com/pocketstaffs/tourcraft-studios-free-call" target="_blank" rel="noopener"><i class="ph ph-phone" aria-hidden="true"></i> Book a free call</a></div>
       <div class="kv" id="tcInfo"></div>
     </div>
     <form class="formgrid reveal" id="tcForm" novalidate>

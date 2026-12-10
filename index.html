@@ -298,6 +298,18 @@ section{position:relative}
 .faq{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:64px}
 .faq dl{margin:0;display:grid}
 .faq dl div{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:24px;padding:24px 0;border-top:1px solid var(--tcline)}
+.faq-side{align-self:start;position:sticky;top:120px}
+.faq-card{margin-top:32px;border-radius:24px;background:var(--tc2);border:1px solid var(--tcline);padding:8px;display:grid;gap:8px}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.facts div{border-radius:16px;background:var(--tc3);padding:16px 12px}
+.facts b{display:block;font-size:24px;line-height:32px;font-weight:600;letter-spacing:-.015em;color:#fff}
+.facts div:nth-child(2) b{color:var(--tc)}
+.facts span{display:block;margin-top:4px;font-size:12px;line-height:16px;font-weight:500;color:var(--tcink2)}
+.ask{display:flex;align-items:center;gap:16px;border-radius:16px;background:var(--tc3);padding:12px}
+.ask img{width:80px;height:64px;flex:none;border-radius:8px;object-fit:cover;background:#fff}
+.ask b{display:block;font-size:16px;line-height:24px;font-weight:600}
+.ask span{display:block;font-size:14px;line-height:20px;color:var(--tcink2)}
+.faq-acts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .faq dt{font-weight:600}
 .faq dd{margin:0;color:var(--tcink2)}
 .tc-zone .kv div{border-color:var(--tcline)}
@@ -357,6 +369,7 @@ footer .fine a{color:#fff}
   .spec .acts{grid-column:1/-1;grid-template-columns:repeat(2,minmax(0,1fr))}
   .amen,.contact,.faq{grid-template-columns:minmax(0,1fr);gap:40px}
   .amen .lead{position:static}
+  .faq-side{position:static}
   .gal{grid-auto-columns:minmax(280px,60%)}
 }
 @media (max-width:800px){
@@ -409,6 +422,8 @@ footer .fine a{color:#fff}
   .tbl td{border:0;padding:4px 0}
   .tbl td:last-child{grid-column:1/-1;text-align:left;padding-top:8px}
   .pc{grid-template-rows:auto auto 1fr auto}
+  .facts b{font-size:18px;line-height:24px;white-space:nowrap}
+  .facts div{padding:12px 8px}
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
@@ -663,7 +678,25 @@ footer .fine a{color:#fff}
   </div></section>
 
   <section class="sec" id="faq" aria-labelledby="faqTitle"><div class="wrap faq">
-    <div class="reveal"><h2 class="heading-3" id="faqTitle">Questions property managers ask</h2><p class="body-3 muted" style="margin-top:16px">Something else on your mind? Ask in the form below.</p></div>
+    <div class="faq-side reveal">
+      <h2 class="heading-3" id="faqTitle">Questions property managers ask</h2>
+      <p class="body-3 muted" style="margin-top:16px">Something else on your mind? Ask in the form below or send us an email.</p>
+      <div class="faq-card">
+        <div class="facts">
+          <div><b class="num">3 days</b><span>To your first 3D floor plan</span></div>
+          <div><b class="num">$600</b><span>Full package, paid once</span></div>
+          <div><b class="num">30 days</b><span>Of changes included</span></div>
+        </div>
+        <div class="ask">
+          <img src="assets/room-living.webp" width="1200" height="900" alt="" loading="lazy">
+          <div>
+            <b>Still have a question?</b>
+            <span>Email us and a real person writes back.</span>
+          </div>
+        </div>
+        <div class="faq-acts"><a class="btn btn-primary" href="mailto:tourcraft3d@gmail.com?subject=Question%20about%20TourCraft%203D">Email us</a><a class="btn btn-quiet" href="#tc-contact">Get started</a></div>
+      </div>
+    </div>
     <dl class="stagger">
       <div><dt>What do you need from me?</dt><dd>The floor plans you already have. A PDF, a scan or a clear phone photo works, as long as the room dimensions are readable.</dd></div>
       <div><dt>Do you need to visit the property?</dt><dd>Not for 3D floor plans. Walkthrough tours and photos are shot on site at a time that suits your leasing team.</dd></div>
